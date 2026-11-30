@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>CRAFT COFFEE — Speciality Coffee &amp; More | Digital Menu</title>
+
+  <!-- Google Fonts: Cairo (Arabic), Montserrat (English Headings & Prices), Great Vibes (Script) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;family=Great+Vibes&amp;family=Montserrat:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            kraft: '#e4dcd1',
+            kraftLight: '#ede5d8',
+            surface: '#f6f1e9',
+            lineWarm: '#d5c9b8',
+            espresso: '#231f1d',
+            muted: '#5e5852',
+            forest: {
+              DEFAULT: '#205f3b',
+              deep: '#16462b',
+              sage: '#94bca3'
+            },
+            gold: {
+              DEFAULT: '#c89d54',
+              dark: '#9b742d',
+              light: '#e4c274',
+              pale: '#fbf3df'
+            },
+            temp: {
+              hotBg: '#fff1eb',
+              hotText: '#b8441e',
+              hotBorder: '#f3c2ae',
+              icedBg: '#ebf6fc',
+              icedText: '#146696',
+              icedBorder: '#b7dff5',
+              bothBg: '#eef5ee',
+              bothText: '#205f3b',
+              bothBorder: '#bad6c2'
+            }
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            montserrat: ['Montserrat', 'sans-serif'],
+            script: ['"Great Vibes"', 'cursive']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- SheetJS CDN (Automatically stripped in exported Customer Version) -->
+  
+
+  <style>
+    :root {
+      --kraft: #e4dcd1;
+      --kraft-light: #ede5d8;
+      --surface: #f6f1e9;
+      --line-warm: #d5c9b8;
+      --forest: #205f3b;
+      --forest-deep: #16462b;
+      --sage: #94bca3;
+      --gold: #c89d54;
+      --espresso: #231f1d;
+      --muted: #5e5852;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(180deg, #eae3d8 0%, #e4dcd1 55%, #ddd3c5 100%);
+      color: var(--espresso);
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle Craft Paper Grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.3;
+      background-image:
+        radial-gradient(rgba(35, 31, 29, 0.04) 1px, transparent 0),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+      background-size: 22px 22px, 240px 240px;
+    }
+
+    .app-shell { position: relative; z-index: 1; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Live Customer Preview Mode (Owner Mode Only) */
+    body.customer-preview-active .admin-only {
+      display: none !important;
+    }
+    body.customer-preview-active #preview-exit-bar {
+      display: flex !important;
+    }
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* Cards */
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--line-warm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .menu-card:hover {
+      border-color: rgba(32, 95, 59, 0.5);
+      box-shadow: 0 12px 24px -14px rgba(22, 70, 43, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .sig-card {
+      background: #fbf8f2;
+      border: 1.5px solid #205f3b;
+      box-shadow: 0 0 0 3px rgba(200, 157, 84, 0.18), 0 12px 22px -14px rgba(22, 70, 43, 0.34);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .sig-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 3px rgba(200, 157, 84, 0.3), 0 16px 28px -14px rgba(22, 70, 43, 0.44);
+    }
+
+    .hub-card {
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .hub-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 30px -16px rgba(22, 70, 43, 0.34);
+    }
+    .hub-card:active { transform: scale(0.985); }
+
+    .offer-card {
+      background: linear-gradient(145deg, #16462b 0%, #205f3b 58%, #133922 100%);
+      border: 1px solid rgba(228, 194, 116, 0.5);
+      box-shadow: 0 14px 26px -14px rgba(19, 57, 34, 0.52);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .offer-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 34px -14px rgba(19, 57, 34, 0.62);
+    }
+
+    .printed-sig-box {
+      border: 1.5px solid #205f3b;
+      border-radius: 16px;
+      background: rgba(32, 95, 59, 0.04);
+      position: relative;
+    }
+
+    .sage-rule {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #94bca3 12%, #94bca3 88%, transparent);
+    }
+
+    /* Modals & Drawers */
+    .modal-backdrop, .drawer-backdrop {
+      display: none;
+    }
+    .modal-backdrop.open, .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drop-active {
+      border-color: #205f3b !important;
+      background-color: rgba(32, 95, 59, 0.08) !important;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-fade-up { animation: fadeUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .anim-sheet { animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.inset-y-0{top:0px;bottom:0px}.-bottom-1{bottom:-0.25rem}.bottom-5{bottom:1.25rem}.end-3{inset-inline-end:0.75rem}.end-4{inset-inline-end:1rem}.left-1\/2{left:50%}.start-1\/2{inset-inline-start:50%}.start-4{inset-inline-start:1rem}.top-0{top:0px}.top-5{top:1.25rem}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[70\]{z-index:70}.col-span-full{grid-column:1 / -1}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:0.125rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3\.5{margin-bottom:0.875rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-10{margin-top:2.5rem}.mt-14{margin-top:3.5rem}.mt-2{margin-top:0.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-24{height:6rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.h-12{height:3rem}.h-14{height:3.5rem}.max-h-\[48vh\]{max-height:48vh}.max-h-\[65vh\]{max-height:65vh}.max-h-\[90vh\]{max-height:90vh}.max-h-\[92vh\]{max-height:92vh}.w-1\.5{width:0.375rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-24{width:6rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.w-12{width:3rem}.w-\[280px\]{width:280px}.w-14{width:3.5rem}.min-w-0{min-width:0px}.max-w-5xl{max-width:64rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.snap-x{scroll-snap-type:x var(--tw-scroll-snap-strictness)}.snap-mandatory{--tw-scroll-snap-strictness:mandatory}.snap-start{scroll-snap-align:start}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-1{gap:0.25rem}.gap-4{gap:1rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-3xl{border-radius:1.5rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-forest\/25{border-color:rgb(32 95 59 / 0.25)}.border-forest\/35{border-color:rgb(32 95 59 / 0.35)}.border-gold\/50{border-color:rgb(200 157 84 / 0.5)}.border-gold\/60{border-color:rgb(200 157 84 / 0.6)}.border-lineWarm{--tw-border-opacity:1;border-color:rgb(213 201 184 / var(--tw-border-opacity, 1))}.border-lineWarm\/80{border-color:rgb(213 201 184 / 0.8)}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202 / var(--tw-border-opacity, 1))}.border-temp-hotBorder{--tw-border-opacity:1;border-color:rgb(243 194 174 / var(--tw-border-opacity, 1))}.border-temp-icedBorder{--tw-border-opacity:1;border-color:rgb(183 223 245 / var(--tw-border-opacity, 1))}.border-\[\#bcd5dc\]{--tw-border-opacity:1;border-color:rgb(188 213 220 / var(--tw-border-opacity, 1))}.border-\[\#c1d6c6\]{--tw-border-opacity:1;border-color:rgb(193 214 198 / var(--tw-border-opacity, 1))}.border-\[\#c89d54\]\/60{border-color:rgb(200 157 84 / 0.6)}.border-\[\#c8bba4\]{--tw-border-opacity:1;border-color:rgb(200 187 164 / var(--tw-border-opacity, 1))}.border-\[\#d3c6b2\]{--tw-border-opacity:1;border-color:rgb(211 198 178 / var(--tw-border-opacity, 1))}.border-\[\#d4bca7\]{--tw-border-opacity:1;border-color:rgb(212 188 167 / var(--tw-border-opacity, 1))}.border-\[\#dec3a3\]{--tw-border-opacity:1;border-color:rgb(222 195 163 / var(--tw-border-opacity, 1))}.border-gold\/40{border-color:rgb(200 157 84 / 0.4)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.bg-\[\#e4dcd1\]\/95{background-color:rgb(228 220 209 / 0.95)}.bg-espresso{--tw-bg-opacity:1;background-color:rgb(35 31 29 / var(--tw-bg-opacity, 1))}.bg-espresso\/55{background-color:rgb(35 31 29 / 0.55)}.bg-espresso\/60{background-color:rgb(35 31 29 / 0.6)}.bg-forest{--tw-bg-opacity:1;background-color:rgb(32 95 59 / var(--tw-bg-opacity, 1))}.bg-forest-deep{--tw-bg-opacity:1;background-color:rgb(22 70 43 / var(--tw-bg-opacity, 1))}.bg-forest\/10{background-color:rgb(32 95 59 / 0.1)}.bg-gold{--tw-bg-opacity:1;background-color:rgb(200 157 84 / var(--tw-bg-opacity, 1))}.bg-gold-light{--tw-bg-opacity:1;background-color:rgb(228 194 116 / var(--tw-bg-opacity, 1))}.bg-gold-pale{--tw-bg-opacity:1;background-color:rgb(251 243 223 / var(--tw-bg-opacity, 1))}.bg-gold-pale\/70{background-color:rgb(251 243 223 / 0.7)}.bg-kraft{--tw-bg-opacity:1;background-color:rgb(228 220 209 / var(--tw-bg-opacity, 1))}.bg-kraftLight\/35{background-color:rgb(237 229 216 / 0.35)}.bg-kraftLight\/45{background-color:rgb(237 229 216 / 0.45)}.bg-kraftLight\/50{background-color:rgb(237 229 216 / 0.5)}.bg-kraftLight\/55{background-color:rgb(237 229 216 / 0.55)}.bg-kraftLight\/60{background-color:rgb(237 229 216 / 0.6)}.bg-kraftLight\/70{background-color:rgb(237 229 216 / 0.7)}.bg-kraftLight\/75{background-color:rgb(237 229 216 / 0.75)}.bg-red-50\/80{background-color:rgb(254 242 242 / 0.8)}.bg-red-700{--tw-bg-opacity:1;background-color:rgb(185 28 28 / var(--tw-bg-opacity, 1))}.bg-surface{--tw-bg-opacity:1;background-color:rgb(246 241 233 / var(--tw-bg-opacity, 1))}.bg-surface\/90{background-color:rgb(246 241 233 / 0.9)}.bg-surface\/95{background-color:rgb(246 241 233 / 0.95)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-\[\#166d7e\]{--tw-bg-opacity:1;background-color:rgb(22 109 126 / var(--tw-bg-opacity, 1))}.bg-\[\#205f3b\]{--tw-bg-opacity:1;background-color:rgb(32 95 59 / var(--tw-bg-opacity, 1))}.bg-\[\#2d6d46\]{--tw-bg-opacity:1;background-color:rgb(45 109 70 / var(--tw-bg-opacity, 1))}.bg-\[\#6b4423\]{--tw-bg-opacity:1;background-color:rgb(107 68 35 / var(--tw-bg-opacity, 1))}.bg-\[\#a65f22\]{--tw-bg-opacity:1;background-color:rgb(166 95 34 / var(--tw-bg-opacity, 1))}.bg-\[\#c89d54\]{--tw-bg-opacity:1;background-color:rgb(200 157 84 / var(--tw-bg-opacity, 1))}.bg-\[\#e4c274\]\/20{background-color:rgb(228 194 116 / 0.2)}.bg-gold\/20{background-color:rgb(200 157 84 / 0.2)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-forest-deep{--tw-gradient-from:#16462b var(--tw-gradient-from-position);--tw-gradient-to:rgb(22 70 43 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#16462b\]{--tw-gradient-from:#16462b var(--tw-gradient-from-position);--tw-gradient-to:rgb(22 70 43 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#f6fafb\]{--tw-gradient-from:#f6fafb var(--tw-gradient-from-position);--tw-gradient-to:rgb(246 250 251 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#f8f3ec\]{--tw-gradient-from:#f8f3ec var(--tw-gradient-from-position);--tw-gradient-to:rgb(248 243 236 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#f8fbf8\]{--tw-gradient-from:#f8fbf8 var(--tw-gradient-from-position);--tw-gradient-to:rgb(248 251 248 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#faf5ef\]{--tw-gradient-from:#faf5ef var(--tw-gradient-from-position);--tw-gradient-to:rgb(250 245 239 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#faf6ef\]{--tw-gradient-from:#faf6ef var(--tw-gradient-from-position);--tw-gradient-to:rgb(250 246 239 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#fdf8f0\]{--tw-gradient-from:#fdf8f0 var(--tw-gradient-from-position);--tw-gradient-to:rgb(253 248 240 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-gold{--tw-gradient-from:#c89d54 var(--tw-gradient-from-position);--tw-gradient-to:rgb(200 157 84 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-forest{--tw-gradient-to:#205f3b var(--tw-gradient-to-position)}.to-\[\#123621\]{--tw-gradient-to:#123621 var(--tw-gradient-to-position)}.to-\[\#dfedf0\]{--tw-gradient-to:#dfedf0 var(--tw-gradient-to-position)}.to-\[\#e4efe6\]{--tw-gradient-to:#e4efe6 var(--tw-gradient-to-position)}.to-\[\#e7d8c9\]{--tw-gradient-to:#e7d8c9 var(--tw-gradient-to-position)}.to-\[\#e8dfd1\]{--tw-gradient-to:#e8dfd1 var(--tw-gradient-to-position)}.to-\[\#ece3d4\]{--tw-gradient-to:#ece3d4 var(--tw-gradient-to-position)}.to-\[\#f2e0c9\]{--tw-gradient-to:#f2e0c9 var(--tw-gradient-to-position)}.to-gold-light{--tw-gradient-to:#e4c274 var(--tw-gradient-to-position)}.object-contain{object-fit:contain}.p-0{padding:0px}.p-0\.5{padding:0.125rem}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-0\.5{padding-bottom:0.125rem}.pb-2{padding-bottom:0.5rem}.pb-20{padding-bottom:5rem}.pb-4{padding-bottom:1rem}.pe-1{padding-inline-end:0.25rem}.pe-11{padding-inline-end:2.75rem}.ps-11{padding-inline-start:2.75rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-3\.5{padding-top:0.875rem}.pt-5{padding-top:1.25rem}.pt-6{padding-top:1.5rem}.pt-0\.5{padding-top:0.125rem}.pt-1{padding-top:0.25rem}.pt-2\.5{padding-top:0.625rem}.text-center{text-align:center}.text-start{text-align:start}.font-montserrat{font-family:Montserrat, sans-serif}.font-script{font-family:"Great Vibes", cursive}.font-cairo{font-family:Cairo, sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.leading-snug{line-height:1.375}.tracking-\[0\.12em\]{letter-spacing:0.12em}.tracking-\[0\.14em\]{letter-spacing:0.14em}.tracking-\[0\.16em\]{letter-spacing:0.16em}.tracking-wider{letter-spacing:0.05em}.text-espresso{--tw-text-opacity:1;color:rgb(35 31 29 / var(--tw-text-opacity, 1))}.text-forest{--tw-text-opacity:1;color:rgb(32 95 59 / var(--tw-text-opacity, 1))}.text-forest-deep{--tw-text-opacity:1;color:rgb(22 70 43 / var(--tw-text-opacity, 1))}.text-forest-sage{--tw-text-opacity:1;color:rgb(148 188 163 / var(--tw-text-opacity, 1))}.text-forest\/70{color:rgb(32 95 59 / 0.7)}.text-gold-dark{--tw-text-opacity:1;color:rgb(155 116 45 / var(--tw-text-opacity, 1))}.text-gold-light{--tw-text-opacity:1;color:rgb(228 194 116 / var(--tw-text-opacity, 1))}.text-muted{--tw-text-opacity:1;color:rgb(94 88 82 / var(--tw-text-opacity, 1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28 / var(--tw-text-opacity, 1))}.text-red-700\/80{color:rgb(185 28 28 / 0.8)}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27 / var(--tw-text-opacity, 1))}.text-surface{--tw-text-opacity:1;color:rgb(246 241 233 / var(--tw-text-opacity, 1))}.text-temp-hotText{--tw-text-opacity:1;color:rgb(184 68 30 / var(--tw-text-opacity, 1))}.text-temp-icedText{--tw-text-opacity:1;color:rgb(20 102 150 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-\[\#135c6b\]{--tw-text-opacity:1;color:rgb(19 92 107 / var(--tw-text-opacity, 1))}.text-\[\#16462b\]{--tw-text-opacity:1;color:rgb(22 70 43 / var(--tw-text-opacity, 1))}.text-\[\#205f3b\]{--tw-text-opacity:1;color:rgb(32 95 59 / var(--tw-text-opacity, 1))}.text-\[\#231f1d\]{--tw-text-opacity:1;color:rgb(35 31 29 / var(--tw-text-opacity, 1))}.text-\[\#5a3619\]{--tw-text-opacity:1;color:rgb(90 54 25 / var(--tw-text-opacity, 1))}.text-\[\#93531c\]{--tw-text-opacity:1;color:rgb(147 83 28 / var(--tw-text-opacity, 1))}.text-\[\#e4c274\]{--tw-text-opacity:1;color:rgb(228 194 116 / var(--tw-text-opacity, 1))}.text-forest-sage\/85{color:rgb(148 188 163 / 0.85)}.text-surface\/80{color:rgb(246 241 233 / 0.8)}.text-surface\/85{color:rgb(246 241 233 / 0.85)}.text-forest\/40{color:rgb(32 95 59 / 0.4)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-90{opacity:0.9}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-forest *::selection{--tw-bg-opacity:1;background-color:rgb(32 95 59 / var(--tw-bg-opacity, 1))}.selection\:text-white *::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.selection\:bg-forest::selection{--tw-bg-opacity:1;background-color:rgb(32 95 59 / var(--tw-bg-opacity, 1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.placeholder\:text-muted\/75::placeholder{color:rgb(94 88 82 / 0.75)}.hover\:border-forest:hover{--tw-border-opacity:1;border-color:rgb(32 95 59 / var(--tw-border-opacity, 1))}.hover\:border-forest\/50:hover{border-color:rgb(32 95 59 / 0.5)}.hover\:border-gold:hover{--tw-border-opacity:1;border-color:rgb(200 157 84 / var(--tw-border-opacity, 1))}.hover\:border-temp-hotText:hover{--tw-border-opacity:1;border-color:rgb(184 68 30 / var(--tw-border-opacity, 1))}.hover\:border-temp-icedText:hover{--tw-border-opacity:1;border-color:rgb(20 102 150 / var(--tw-border-opacity, 1))}.hover\:border-\[\#166d7e\]:hover{--tw-border-opacity:1;border-color:rgb(22 109 126 / var(--tw-border-opacity, 1))}.hover\:border-\[\#205f3b\]:hover{--tw-border-opacity:1;border-color:rgb(32 95 59 / var(--tw-border-opacity, 1))}.hover\:border-\[\#6b4423\]:hover{--tw-border-opacity:1;border-color:rgb(107 68 35 / var(--tw-border-opacity, 1))}.hover\:border-\[\#a65f22\]:hover{--tw-border-opacity:1;border-color:rgb(166 95 34 / var(--tw-border-opacity, 1))}.hover\:border-\[\#e4c274\]:hover{--tw-border-opacity:1;border-color:rgb(228 194 116 / var(--tw-border-opacity, 1))}.hover\:bg-forest:hover{--tw-bg-opacity:1;background-color:rgb(32 95 59 / var(--tw-bg-opacity, 1))}.hover\:bg-forest-deep:hover{--tw-bg-opacity:1;background-color:rgb(22 70 43 / var(--tw-bg-opacity, 1))}.hover\:bg-gold:hover{--tw-bg-opacity:1;background-color:rgb(200 157 84 / var(--tw-bg-opacity, 1))}.hover\:bg-gold-light:hover{--tw-bg-opacity:1;background-color:rgb(228 194 116 / var(--tw-bg-opacity, 1))}.hover\:bg-gold-pale:hover{--tw-bg-opacity:1;background-color:rgb(251 243 223 / var(--tw-bg-opacity, 1))}.hover\:bg-lineWarm:hover{--tw-bg-opacity:1;background-color:rgb(213 201 184 / var(--tw-bg-opacity, 1))}.hover\:bg-red-100:hover{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.hover\:bg-red-800:hover{--tw-bg-opacity:1;background-color:rgb(153 27 27 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:text-forest:hover{--tw-text-opacity:1;color:rgb(32 95 59 / var(--tw-text-opacity, 1))}.hover\:text-red-700:hover{--tw-text-opacity:1;color:rgb(185 28 28 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-forest:focus{--tw-border-opacity:1;border-color:rgb(32 95 59 / var(--tw-border-opacity, 1))}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-forest\/15:focus{--tw-ring-color:rgb(32 95 59 / 0.15)}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:h-28{height:7rem}.sm\:w-28{width:7rem}.sm\:w-\[300px\]{width:300px}.sm\:max-w-2xl{max-width:42rem}.sm\:max-w-md{max-width:28rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:items-center{align-items:center}.sm\:gap-4{gap:1rem}.sm\:rounded-3xl{border-radius:1.5rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}.ltr\:rotate-180:where([dir="ltr"], [dir="ltr"] *){--tw-rotate:180deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rtl\:rotate-180:where([dir="rtl"], [dir="rtl"] *){--tw-rotate:180deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.\[\&\>svg\]\:h-6>svg{height:1.5rem}.\[\&\>svg\]\:w-6>svg{width:1.5rem}</style></head>
+<body class="antialiased selection:bg-forest selection:text-white">
+
+  <!-- ======================================================================= -->
+  <!-- EMBEDDED DATA & BUILD CONFIG (ZERO-REGEX CLEAN EXPORT ARCHITECTURE)     -->
+  <!-- ======================================================================= -->
+  <script id="craft-build-config">window.CRAFT_CONFIG = {"customerBuild":true,"sheetCsvUrl":""};</script>
+  <script id="craft-menu-data" type="application/json">[{"c":"CC-001","s":"Coffee","cat":"Classic Coffee","en":"Turkish Coffee","ar":"قهوة تركي","t":"HOT ONLY","r":48,"l":62,"u":null,"n":"","sig":false,"img":""},{"c":"CC-002","s":"Coffee","cat":"Classic Coffee","en":"Hail Turkish Coffee","ar":"قهوة تركي محوج (حبهان)","t":"HOT ONLY","r":53,"l":67,"u":null,"n":"","sig":false,"img":""},{"c":"CC-003","s":"Coffee","cat":"Classic Coffee","en":"French Coffee","ar":"قهوة فرنساوي","t":"HOT ONLY","r":63,"l":77,"u":null,"n":"","sig":false,"img":""},{"c":"CC-004","s":"Coffee","cat":"Classic Coffee","en":"Hazelnut Coffee","ar":"قهوة بندق","t":"HOT ONLY","r":67,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-005","s":"Coffee","cat":"Classic Coffee","en":"Nutella Coffee","ar":"قهوة نوتيلا","t":"HOT ONLY","r":79,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-006","s":"Coffee","cat":"Classic Coffee","en":"Nescafe","ar":"نسكافيه","t":"HOT / ICED","r":73,"l":93,"u":null,"n":"","sig":false,"img":""},{"c":"CC-007","s":"Coffee","cat":"Espresso","en":"Espresso","ar":"إسبريسو","t":"HOT ONLY","r":54,"l":73,"u":null,"n":"","sig":false,"img":""},{"c":"CC-008","s":"Coffee","cat":"Espresso","en":"Macchiato","ar":"ماكياتو","t":"HOT ONLY","r":78,"l":91,"u":null,"n":"","sig":false,"img":""},{"c":"CC-009","s":"Coffee","cat":"Espresso","en":"Cortado","ar":"كورتادو","t":"HOT ONLY","r":83,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-010","s":"Coffee","cat":"Espresso","en":"Americano","ar":"أمريكانو","t":"HOT / ICED","r":77,"l":101,"u":null,"n":"","sig":false,"img":""},{"c":"CC-011","s":"Coffee","cat":"Espresso","en":"Raf","ar":"راف كوفي","t":"HOT ONLY","r":93,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-012","s":"Coffee","cat":"Espresso","en":"Latte","ar":"لاتيه","t":"HOT / ICED","r":82,"l":98,"u":null,"n":"","sig":false,"img":""},{"c":"CC-013","s":"Coffee","cat":"Espresso","en":"Mocha","ar":"موكا","t":"HOT / ICED","r":91,"l":107,"u":null,"n":"","sig":false,"img":""},{"c":"CC-014","s":"Coffee","cat":"Espresso","en":"Spanish Latte","ar":"سبانش لاتيه","t":"HOT / ICED","r":99,"l":117,"u":null,"n":"","sig":false,"img":""},{"c":"CC-015","s":"Coffee","cat":"Espresso","en":"Flat White","ar":"فلات وايت","t":"HOT ONLY","r":86,"l":102,"u":null,"n":"","sig":false,"img":""},{"c":"CC-016","s":"Coffee","cat":"Espresso","en":"Cappuccino","ar":"كابتشينو","t":"HOT / ICED","r":88,"l":106,"u":null,"n":"","sig":false,"img":""},{"c":"CC-017","s":"Coffee","cat":"Espresso","en":"Caramel Macchiato","ar":"كراميل ماكياتو","t":"HOT / ICED","r":99,"l":116,"u":null,"n":"","sig":false,"img":""},{"c":"CC-018","s":"Coffee","cat":"Espresso","en":"Italian Affogato","ar":"إيتاليان أفوجاتو","t":"ICED ONLY","r":87,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-019","s":"Coffee","cat":"Espresso","en":"Oreo Cream Latte","ar":"أوريو كريم لاتيه","t":"ICED ONLY","r":null,"l":117,"u":null,"n":"","sig":true,"img":""},{"c":"CC-020","s":"Coffee","cat":"Frappe","en":"Classic Frappe","ar":"كلاسيك فرابيه","t":"ICED ONLY","r":null,"l":89,"u":null,"n":"","sig":false,"img":""},{"c":"CC-021","s":"Coffee","cat":"Frappe","en":"Frappuccino","ar":"فرابتشينو","t":"ICED ONLY","r":null,"l":106,"u":null,"n":"","sig":false,"img":""},{"c":"CC-022","s":"Coffee","cat":"Frappe","en":"Caramel Frappe","ar":"كراميل فرابيه","t":"ICED ONLY","r":null,"l":108,"u":null,"n":"","sig":false,"img":""},{"c":"CC-023","s":"Coffee","cat":"Frappe","en":"Chocolate Frappe","ar":"شوكليت فرابيه","t":"ICED ONLY","r":null,"l":108,"u":null,"n":"","sig":false,"img":""},{"c":"CC-024","s":"Coffee","cat":"Frappe","en":"Caramel Vanilla Frappe","ar":"كراميل فانيليا فرابيه","t":"ICED ONLY","r":null,"l":108,"u":null,"n":"","sig":false,"img":""},{"c":"CC-025","s":"Coffee","cat":"Frappe","en":"Lotus Frappe","ar":"لوتس فرابيه","t":"ICED ONLY","r":null,"l":108,"u":null,"n":"","sig":false,"img":""},{"c":"CC-026","s":"Coffee","cat":"Frappe","en":"Pistachio Frappe","ar":"بستاشيو فرابيه","t":"ICED ONLY","r":null,"l":119,"u":null,"n":"","sig":false,"img":""},{"c":"CC-027","s":"Coffee","cat":"Specialty Coffee (V60)","en":"V60 Ethiopia","ar":"V60 إثيوبيا","t":"HOT / ICED","r":null,"l":194,"u":null,"n":"","sig":false,"img":""},{"c":"CC-028","s":"Coffee","cat":"Specialty Coffee (V60)","en":"V60 Brazil","ar":"V60 برازيل","t":"HOT / ICED","r":null,"l":194,"u":null,"n":"","sig":false,"img":""},{"c":"CC-029","s":"Coffee","cat":"Specialty Coffee (V60)","en":"V60 El Salvador","ar":"V60 سلفادور","t":"HOT / ICED","r":null,"l":225,"u":null,"n":"","sig":false,"img":""},{"c":"CC-030","s":"Coffee","cat":"Specialty Coffee (V60)","en":"V60 Colombia - Huila","ar":"V60 كولومبيا هويلا","t":"HOT / ICED","r":null,"l":249,"u":null,"n":"","sig":false,"img":""},{"c":"CC-031","s":"Non-Coffee","cat":"Matcha","en":"Matcha Latte","ar":"ماتشا لاتيه","t":"HOT / ICED","r":84,"l":101,"u":null,"n":"","sig":false,"img":""},{"c":"CC-032","s":"Non-Coffee","cat":"Matcha","en":"Flavored Matcha Latte","ar":"ماتشا لاتيه بالنكهات","t":"HOT / ICED","r":109,"l":131,"u":null,"n":"","sig":false,"img":""},{"c":"CC-033","s":"Non-Coffee","cat":"Matcha","en":"Matcha Frappe","ar":"ماتشا فرابيه","t":"ICED ONLY","r":108,"l":131,"u":null,"n":"","sig":false,"img":""},{"c":"CC-034","s":"Non-Coffee","cat":"Matcha","en":"Dirty Matcha","ar":"ديرتي ماتشا","t":"ICED ONLY","r":108,"l":131,"u":null,"n":"","sig":false,"img":""},{"c":"CC-035","s":"Non-Coffee","cat":"Matcha","en":"Spanish Matcha","ar":"سبانش ماتشا","t":"HOT / ICED","r":119,"l":141,"u":null,"n":"","sig":false,"img":""},{"c":"CC-036","s":"Non-Coffee","cat":"Special Made","en":"Dark Chocolate","ar":"دارك شوكليت","t":"HOT / ICED","r":69,"l":91,"u":null,"n":"","sig":false,"img":""},{"c":"CC-037","s":"Non-Coffee","cat":"Special Made","en":"Nutella Chocolate","ar":"نوتيلا شوكليت","t":"HOT / ICED","r":86,"l":107,"u":null,"n":"","sig":false,"img":""},{"c":"CC-038","s":"Non-Coffee","cat":"Special Made","en":"Sahlab","ar":"سحلب","t":"HOT ONLY","r":58,"l":76,"u":null,"n":"","sig":false,"img":""},{"c":"CC-039","s":"Non-Coffee","cat":"Special Made","en":"Sahlab Pistachio","ar":"سحلب بستاشيو","t":"HOT ONLY","r":87,"l":104,"u":null,"n":"","sig":false,"img":""},{"c":"CC-040","s":"Non-Coffee","cat":"Special Made","en":"Hot Kinder","ar":"هوت كيندر","t":"HOT ONLY","r":93,"l":113,"u":null,"n":"","sig":true,"img":""},{"c":"CC-041","s":"Non-Coffee","cat":"Special Made","en":"Hot Pistachio","ar":"هوت بستاشيو","t":"HOT ONLY","r":97,"l":114,"u":null,"n":"","sig":true,"img":""},{"c":"CC-042","s":"Non-Coffee","cat":"Special Made","en":"Sahlab Latte","ar":"سحلب لاتيه","t":"HOT ONLY","r":77,"l":96,"u":null,"n":"","sig":true,"img":""},{"c":"CC-043","s":"Non-Coffee","cat":"Natural Herbs","en":"Hot Cider","ar":"هوت سيدر","t":"HOT ONLY","r":57,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-044","s":"Non-Coffee","cat":"Natural Herbs","en":"Herbs / Mix Herbs","ar":"أعشاب / ميكس أعشاب","t":"HOT ONLY","r":54,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-045","s":"Non-Coffee","cat":"Natural Herbs","en":"Vitamin C","ar":"فيتامين سي","t":"HOT ONLY","r":74,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-046","s":"Non-Coffee","cat":"Tea","en":"Classic Tea","ar":"شاي كلاسيك","t":"HOT ONLY","r":39,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-047","s":"Non-Coffee","cat":"Tea","en":"Zarda Tea","ar":"شاي زردة","t":"HOT ONLY","r":48,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-048","s":"Non-Coffee","cat":"Tea","en":"Flavored Tea","ar":"شاي بالنكهات","t":"HOT ONLY","r":54,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-049","s":"Non-Coffee","cat":"Tea","en":"Chai Latte","ar":"شاي لاتيه","t":"HOT ONLY","r":56,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-050","s":"Non-Coffee","cat":"Tea","en":"Karak Tea","ar":"شاي كرك","t":"HOT ONLY","r":67,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-051","s":"Non-Coffee","cat":"Tea","en":"Green Tea","ar":"شاي أخضر","t":"HOT ONLY","r":48,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-052","s":"Non-Coffee","cat":"Tea","en":"Fresh Fruit Tea","ar":"شاي فواكه فريش","t":"HOT / ICED","r":89,"l":99,"u":null,"n":"","sig":true,"img":""},{"c":"CC-053","s":"Cold Drinks","cat":"Boba Corner","en":"Boba Tea","ar":"شاي بوبا (اختر النكهة أولاً)","t":"HOT / ICED","r":83,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-054","s":"Cold Drinks","cat":"Boba Corner","en":"Boba Soda","ar":"صودا بوبا (اختر النكهة أولاً)","t":"HOT / ICED","r":87,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-055","s":"Cold Drinks","cat":"Boba Corner","en":"Boba Smoothie","ar":"سموزي بوبا (اختر النكهة أولاً)","t":"HOT / ICED","r":99,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-056","s":"Cold Drinks","cat":"Boba Corner","en":"Boba Ice Latte","ar":"آيس لاتيه بوبا (اختر النكهة أولاً)","t":"ICED ONLY","r":104,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-057","s":"Cold Drinks","cat":"Milkshake","en":"Classic Milkshake","ar":"فانيليا - شوكولاتة - فراولة - مانجو - ليمون - جوافة - ميكس بيري","t":"ICED ONLY","r":79,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-058","s":"Cold Drinks","cat":"Milkshake","en":"Premium Milkshake","ar":"أوريو - لوتس - بستاشيو","t":"ICED ONLY","r":99,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-059","s":"Cold Drinks","cat":"Milkshake","en":"Espresso Milkshake","ar":"إسبريسو ميلك شيك","t":"ICED ONLY","r":99,"l":null,"u":null,"n":"","sig":true,"img":""},{"c":"CC-060","s":"Cold Drinks","cat":"Milkshake","en":"Dessert Milkshake","ar":"ديزيرت ميلك شيك","t":"ICED ONLY","r":null,"l":129,"u":null,"n":"","sig":true,"img":""},{"c":"CC-061","s":"Cold Drinks","cat":"Fruits & Smoothie","en":"Lemon / Lemon Mint","ar":"ليمون / ليمون نعناع","t":"ICED ONLY","r":59,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-062","s":"Cold Drinks","cat":"Fruits & Smoothie","en":"Craft Seasonal Fresh Juice","ar":"مانجو - فراولة - موز - بطيخ - برتقال","t":"ICED ONLY","r":74,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-063","s":"Cold Drinks","cat":"Fruits & Smoothie","en":"Craft Smoothie","ar":"مانجو - فراولة - بلوبيري - بطيخ","t":"ICED ONLY","r":81,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-064","s":"Cold Drinks","cat":"Fruits & Smoothie","en":"Mix Fruit Cocktail","ar":"كوكتيل فواكه (اختيارك حتى 3 أنواع)","t":"ICED ONLY","r":null,"l":98,"u":null,"n":"","sig":false,"img":""},{"c":"CC-065","s":"Cold Drinks","cat":"Mocktails","en":"Classic Mojito","ar":"كلاسيك موهيتو","t":"ICED ONLY","r":74,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-066","s":"Cold Drinks","cat":"Mocktails","en":"Cherry Cola","ar":"شيري كولا","t":"ICED ONLY","r":74,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-067","s":"Cold Drinks","cat":"Mocktails","en":"Flavored Mojito","ar":"موهيتو بالنكهات","t":"ICED ONLY","r":88,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-068","s":"Cold Drinks","cat":"Mocktails","en":"Redbull Mojito Classic","ar":"ريدبول موهيتو كلاسيك","t":"ICED ONLY","r":109,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-069","s":"Cold Drinks","cat":"Mocktails","en":"Redlips","ar":"ريد ليبس","t":"ICED ONLY","r":128,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-070","s":"Cold Drinks","cat":"Mocktails","en":"Pink Lemonade","ar":"بينك ليمونيد","t":"ICED ONLY","r":94,"l":null,"u":null,"n":"","sig":true,"img":""},{"c":"CC-071","s":"Cold Drinks","cat":"Soft Drinks","en":"Soda Drinks","ar":"مشروبات غازية","t":"ICED ONLY","r":54,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-072","s":"Cold Drinks","cat":"Soft Drinks","en":"Redbull","ar":"ريدبول","t":"ICED ONLY","r":99,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-073","s":"Cold Drinks","cat":"Soft Drinks","en":"Water","ar":"مياه معدنية","t":"","r":19,"l":null,"u":null,"n":"","sig":false,"img":""},{"c":"CC-074","s":"Bakery & Desserts","cat":"Croissant","en":"Classic Plain Croissant","ar":"كورواسون سادة","t":"","r":null,"l":null,"u":49,"n":"","sig":false,"img":""},{"c":"CC-075","s":"Bakery & Desserts","cat":"Croissant","en":"Craft Special Croissant","ar":"كورواسون محشو من الداخل ومغطى من الخارج بصوص من اختيارك مع إضافة المكسرات","t":"Craft Special","r":null,"l":null,"u":99,"n":"","sig":true,"img":""},{"c":"CC-077","s":"Bakery & Desserts","cat":"Croissant","en":"Cheesy Smoked Turkey Croissant","ar":"كورواسون محشو جبن شيدر وتركي مدخن يقدم مع الخس والطماطم والمايونيز","t":"","r":null,"l":null,"u":99,"n":"","sig":false,"img":""},{"c":"CC-078","s":"Bakery & Desserts","cat":"Croissant","en":"Smashed Croissant","ar":"كورواسون سماش محمص ومغطى من الخارج بصوص من اختيارك","t":"Craft Signature","r":null,"l":null,"u":84,"n":"","sig":true,"img":""},{"c":"CC-079","s":"Bakery & Desserts","cat":"Croissant","en":"Smashed Ice Cream Croissant Sandwich","ar":"كورواسون سماش ساندوتش محشو بالآيس كريم","t":"Craft Signature","r":null,"l":null,"u":119,"n":"","sig":true,"img":""},{"c":"CC-080","s":"Bakery & Desserts","cat":"Sandwiches","en":"Craft Oat Sandwich","ar":"خبز الشوفان محشو جبن شيدر وتركي مدخن يقدم مع الخس والطماطم والمايونيز","t":"","r":null,"l":null,"u":119,"n":"","sig":false,"img":""},{"c":"CC-081","s":"Bakery & Desserts","cat":"Sandwiches","en":"Craft Sandwich","ar":"اختيارك من كرافت ساندوتش (تشيكن مشروم، تشيكن باربكيو، تشيكن سلامي، سموكد بيف...) يقدم مع الناتشوز والمايونيز والزيتون","t":"","r":null,"l":null,"u":139,"n":"","sig":false,"img":""},{"c":"CC-082","s":"Bakery & Desserts","cat":"Waffles & Pancakes","en":"Mix Sauce Classic Waffle","ar":"وافل مغطى من الخارج بميكس (شوكليت - وايت شوكليت)","t":"","r":null,"l":null,"u":89,"n":"","sig":false,"img":""},{"c":"CC-083","s":"Bakery & Desserts","cat":"Waffles & Pancakes","en":"4 Season Waffle","ar":"وافل من الخارج بـ 4 صوصات مختلفة من اختيارك","t":"","r":null,"l":null,"u":99,"n":"","sig":false,"img":""},{"c":"CC-084","s":"Bakery & Desserts","cat":"Waffles & Pancakes","en":"Mini Pancakes","ar":"قطع الميني بان كيك مغطاة بـ 3 صوصات مختلفة من اختيارك","t":"6 pcs / 10 pcs","r":69,"l":99,"u":null,"n":"","sig":false,"img":""},{"c":"CC-085","s":"Bakery & Desserts","cat":"Waffles & Pancakes","en":"Waffle Sandwich","ar":"وافل ساندوتش محشو بميكس الجبن والرومي المدخن يقدم مع الخس والطماطم والمايونيز","t":"Craft Signature","r":null,"l":null,"u":99,"n":"","sig":true,"img":""},{"c":"CC-086","s":"Bakery & Desserts","cat":"Waffles & Pancakes","en":"Sweet & Savory Waffle","ar":"وافل ساندوتش (نص حلو - نص حادق)","t":"Craft Signature","r":null,"l":null,"u":109,"n":"","sig":true,"img":""},{"c":"CC-087","s":"Bakery & Desserts","cat":"Desserts","en":"Cheese Cake","ar":"تشيز كيك","t":"","r":null,"l":null,"u":78,"n":"","sig":false,"img":""},{"c":"CC-088","s":"Bakery & Desserts","cat":"Desserts","en":"Brownie","ar":"براونيز","t":"","r":null,"l":null,"u":74,"n":"","sig":false,"img":""},{"c":"CC-089","s":"Bakery & Desserts","cat":"Desserts","en":"Molten Cake","ar":"مولتن كيك","t":"","r":null,"l":null,"u":81,"n":"","sig":false,"img":""},{"c":"CC-090","s":"Bakery & Desserts","cat":"Desserts","en":"Honey Cake","ar":"هوني كيك","t":"","r":null,"l":null,"u":81,"n":"","sig":false,"img":""},{"c":"CC-091","s":"Bakery & Desserts","cat":"Desserts","en":"Craft Cookies","ar":"5 قطع أو 10 قطع من كرافت كوكيز","t":"5 pcs / 10 pcs","r":46,"l":86,"u":null,"n":"","sig":false,"img":""},{"c":"CC-092","s":"Bakery & Desserts","cat":"Desserts","en":"Brownie Oreo Sandwich","ar":"براونيز أوريو ساندوتش","t":"","r":null,"l":null,"u":103,"n":"","sig":false,"img":""},{"c":"CC-093","s":"Offers","cat":"Brew & Brunch Offers","en":"Croissant / Waffle Breakfast","ar":"اختيارك من (الكورواسون / وافل ساندوتش) يقدم مع (اللاتيه / عصير فريش)","t":"Offer","r":null,"l":null,"u":149,"n":"","sig":false,"img":""},{"c":"CC-094","s":"Offers","cat":"Brew & Brunch Offers","en":"Healthy Breakfast","ar":"ساندوتش الشوفان يقدم مع الخس والطماطم والمايونيز + (اللاتيه / عصير فريش)","t":"Offer","r":null,"l":null,"u":169,"n":"","sig":false,"img":""},{"c":"CC-095","s":"Offers","cat":"Brew & Brunch Offers","en":"Premium Breakfast","ar":"اختيارك من كرافت ساندوتش يقدم مع الناتشوز والزيتون + (اللاتيه / عصير فريش)","t":"Offer","r":null,"l":null,"u":179,"n":"","sig":false,"img":""},{"c":"CC-096","s":"Offers","cat":"Dessert Offers","en":"Creamy Bliss","ar":"هوت سبانش لاتيه + تشيز كيك","t":"Offer","r":null,"l":null,"u":154,"n":"","sig":false,"img":""},{"c":"CC-097","s":"Offers","cat":"Dessert Offers","en":"Choco Bliss","ar":"هوت نوتيلا شوكليت + براونيز","t":"Offer","r":null,"l":null,"u":154,"n":"زيادة 17 ج.م عند اضافة مارشيميلو","sig":false,"img":""},{"c":"CC-098","s":"Offers","cat":"Dessert Offers","en":"Dark Bliss","ar":"دارك هوت شوكليت + وافل","t":"Offer","r":null,"l":null,"u":154,"n":"زيادة 17 ج.م عند اضافة مارشيميلو","sig":false,"img":""},{"c":"CC-099","s":"Offers","cat":"Dessert Offers","en":"Golden Bliss","ar":"هوت كابتشينو + مولتن كيك","t":"Offer","r":null,"l":null,"u":154,"n":"","sig":false,"img":""},{"c":"CC-100","s":"Ground Coffee","cat":"Ground Coffee & Beans","en":"Espresso Beans (Medium Roast)","ar":"حبوب إسبريسو (تحميص وسط)","t":"100g / 250g","r":179,"l":354,"u":null,"n":"","sig":false,"img":""},{"c":"CC-101","s":"Ground Coffee","cat":"Ground Coffee & Beans","en":"Espresso Ground (Medium Roast)","ar":"إسبريسو مطحون (تحميص وسط)","t":"100g / 250g","r":179,"l":354,"u":null,"n":"","sig":false,"img":""},{"c":"CC-102","s":"Ground Coffee","cat":"Ground Coffee & Beans","en":"Turkish Coffee (Medium Roast)","ar":"بن تركي (تحميص وسط)","t":"100g / 250g","r":129,"l":254,"u":null,"n":"","sig":false,"img":""},{"c":"CC-103","s":"Ground Coffee","cat":"Ground Coffee & Beans","en":"Turkish Coffee (Dark Roast)","ar":"بن تركي (تحميص غامق)","t":"100g / 250g","r":144,"l":284,"u":null,"n":"","sig":false,"img":""},{"c":"CC-104","s":"Ground Coffee","cat":"Ground Coffee & Beans","en":"Hail Turkish Coffee (Medium Roast)","ar":"بن تركي محوج (تحميص وسط)","t":"100g / 250g","r":179,"l":354,"u":null,"n":"","sig":false,"img":""},{"c":"CC-105","s":"Ground Coffee","cat":"Ground Coffee & Beans","en":"Hail Turkish Coffee (Dark Roast)","ar":"بن تركي محوج (تحميص غامق)","t":"100g / 250g","r":184,"l":369,"u":null,"n":"","sig":false,"img":""},{"c":"CC-106","s":"Ground Coffee","cat":"Ground Coffee & Beans","en":"Hazelnut Coffee (Ground)","ar":"بن بالبندق","t":"100g / 250g","r":154,"l":304,"u":null,"n":"","sig":false,"img":""},{"c":"CC-107","s":"Adds","cat":"Extras & Add-ons","en":"Special Milk (Almond / Coconut)","ar":"لبن نباتي (لوز - جوز هند)","t":"Add-on","r":null,"l":null,"u":55,"n":"","sig":false,"img":""},{"c":"CC-108","s":"Adds","cat":"Extras & Add-ons","en":"Espresso Shot","ar":"شوت إسبريسو إضافي","t":"Add-on","r":null,"l":null,"u":24,"n":"","sig":false,"img":""},{"c":"CC-109","s":"Adds","cat":"Extras & Add-ons","en":"Syrup","ar":"سيرب","t":"Add-on","r":null,"l":null,"u":19,"n":"","sig":false,"img":""},{"c":"CC-110","s":"Adds","cat":"Extras & Add-ons","en":"Sauce","ar":"صوص","t":"Add-on","r":null,"l":null,"u":29,"n":"","sig":false,"img":""},{"c":"CC-111","s":"Adds","cat":"Extras & Add-ons","en":"Ice Cream","ar":"آيس كريم","t":"Add-on","r":null,"l":null,"u":17,"n":"","sig":false,"img":""},{"c":"CC-112","s":"Adds","cat":"Extras & Add-ons","en":"Honey","ar":"عسل نحل","t":"Add-on","r":null,"l":null,"u":17,"n":"","sig":false,"img":""},{"c":"CC-113","s":"Adds","cat":"Extras & Add-ons","en":"Marshmallow","ar":"مارشميلو","t":"Add-on","r":null,"l":null,"u":17,"n":"","sig":false,"img":""},{"c":"CC-114","s":"Adds","cat":"Extras & Add-ons","en":"Milk","ar":"لبن إضافي","t":"Add-on","r":null,"l":null,"u":17,"n":"","sig":false,"img":""},{"c":"CC-115","s":"Adds","cat":"Extras & Add-ons","en":"Boba","ar":"إضافة بوبا","t":"Add-on","r":null,"l":null,"u":20,"n":"","sig":false,"img":""},{"c":"CC-116","s":"Adds","cat":"Extras & Add-ons","en":"Nuts","ar":"مكسرات","t":"Add-on","r":null,"l":null,"u":22,"n":"","sig":false,"img":""}]</script>
+
+  <!-- Live Customer Preview Exit Pill (Owner Mode Only — Stripped in Customer Build) -->
+  
+
+  <div class="app-shell pb-20">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: HOME HUB VIEW                                                 -->
+    <!-- ===================================================================== -->
+    <div id="view-home">
+
+      <!-- Top Utility Bar -->
+      <div class="max-w-5xl mx-auto px-4 pt-3.5 flex items-center justify-between gap-2 flex-wrap">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/90 border border-lineWarm text-[11px] font-bold text-forest shadow-2xs">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+          <span data-i18n="digitalMenuPill">المنيو الرقمي</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Owner Mode Only Buttons (Completely stripped in exported Customer index.html) -->
+          
+
+          
+
+          <!-- Language Switcher -->
+          <button type="button" data-action="toggle-lang" class="px-3.5 h-9 rounded-full bg-surface/95 border border-lineWarm text-forest font-bold text-xs shadow-2xs hover:bg-forest hover:text-white hover:border-forest transition-all flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            <span class="lang-toggle-label">EN</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Brand Header -->
+      <header class="max-w-5xl mx-auto px-4 pt-3 pb-4 text-center">
+        <div class="inline-flex flex-col items-center">
+          <div class="relative mb-2.5">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-surface border-2 border-forest/25 shadow-md flex items-center justify-center p-2">
+              <img id="brandLogoMain" src="data:image/png;base64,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" alt="Craft Coffee Logo" class="w-full h-full object-contain">
+            </div>
+            <span class="absolute -bottom-1 start-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-forest text-gold-light font-montserrat text-[9px] font-extrabold tracking-[0.16em] uppercase shadow-xs whitespace-nowrap">
+              SPECIALITY COFFEE
+            </span>
+          </div>
+          <h1 class="font-montserrat font-extrabold text-2xl sm:text-3xl text-forest uppercase tracking-[0.12em] leading-none mt-1">
+            CRAFT COFFEE
+          </h1>
+          <p class="font-script text-2xl sm:text-3xl text-forest-deep mt-0.5 leading-tight">
+            Speciality Coffee &amp; More
+          </p>
+          <div id="syncStatusBadge" class="hidden mt-2 inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-forest/10 border border-forest/25 text-[11px] font-bold text-forest"></div>
+        </div>
+      </header>
+
+      <!-- Global Search & Quick Discovery Chips -->
+      <section class="max-w-5xl mx-auto px-4 mb-6 space-y-3">
+        <div class="relative">
+          <span class="absolute inset-y-0 start-4 flex items-center text-forest/70 pointer-events-none">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path stroke-linecap="round" d="m21 21-4.35-4.35"></path></svg>
+          </span>
+          <input id="global-search" type="text" placeholder="ابحث عن مشروبك أو أكلك المفضل..." class="w-full bg-surface border border-lineWarm focus:border-forest focus:ring-2 focus:ring-forest/15 rounded-2xl ps-11 pe-11 py-3 text-sm text-espresso placeholder:text-muted/75 shadow-xs outline-none transition-all" value="">
+          <button type="button" id="clear-search-btn" data-action="clear-search" class="hidden absolute inset-y-0 end-3 items-center text-muted hover:text-forest p-1.5" aria-label="Clear search">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"></path></svg>
+          </button>
+        </div>
+
+        <!-- Quick Discovery Chips -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-action="open-section" data-section="SIGNATURE" class="shrink-0 px-3.5 py-2 rounded-2xl bg-surface border border-gold/60 hover:border-gold text-xs font-extrabold text-forest shadow-2xs transition-all flex items-center gap-1.5 active:scale-95">
+            <span>✨</span>
+            <span data-i18n="moodSig">مختارات كرافت</span>
+            <span id="moodSigCount" class="font-montserrat text-[10px] px-1.5 py-0.5 rounded-full bg-gold-pale text-gold-dark">13</span>
+          </button>
+          <button type="button" data-action="open-section" data-section="HOT" class="shrink-0 px-3.5 py-2 rounded-2xl bg-surface border border-temp-hotBorder hover:border-temp-hotText text-xs font-extrabold text-temp-hotText shadow-2xs transition-all flex items-center gap-1.5 active:scale-95">
+            <span>🔥</span>
+            <span data-i18n="moodHot">مشروبات ساخنة</span>
+          </button>
+          <button type="button" data-action="open-section" data-section="ICED" class="shrink-0 px-3.5 py-2 rounded-2xl bg-surface border border-temp-icedBorder hover:border-temp-icedText text-xs font-extrabold text-temp-icedText shadow-2xs transition-all flex items-center gap-1.5 active:scale-95">
+            <span>❄️</span>
+            <span data-i18n="moodIced">مشروبات مثلجة</span>
+          </button>
+          <button type="button" data-action="open-section" data-section="ALL_CLASSIC" class="shrink-0 px-3.5 py-2 rounded-2xl bg-forest text-white hover:bg-forest-deep text-xs font-extrabold shadow-xs transition-all flex items-center gap-1.5 active:scale-95">
+            <span>📜</span>
+            <span data-i18n="moodClassic">المنيو الكلاسيكي</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Live Global Search Results -->
+      <section id="search-results" class="hidden max-w-5xl mx-auto px-4 mb-8 space-y-4"></section>
+
+      <!-- Main Home Hub Content -->
+      <div id="home-hub-content" class="space-y-8">
+
+        <!-- Offers Highlights Showcase -->
+        <section id="offers-showcase" class="max-w-5xl mx-auto px-4">
+          <div class="flex items-end justify-between gap-3 mb-3.5">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-gold-dark uppercase tracking-wider mb-0.5">
+                <span>✨</span>
+                <span data-i18n="offersEyebrow">عروض كرافت المميزة</span>
+              </div>
+              <h2 class="font-extrabold text-xl sm:text-2xl text-forest leading-tight" data-i18n="offersHeading">عروض الفطار والحلويات</h2>
+            </div>
+
+            <button type="button" data-action="open-section" data-section="Offers" class="px-3.5 py-1.5 rounded-full bg-forest/10 hover:bg-forest text-forest hover:text-white text-xs font-extrabold transition-all">
+              <span data-i18n="viewAll">عرض الكل</span>
+            </button>
+          </div>
+
+          <div id="offers-track" class="flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2"></div>
+        </section>
+
+        <!-- Main Sections Grid -->
+        <section class="max-w-5xl mx-auto px-4">
+          <div class="flex items-end justify-between gap-3 mb-4">
+            <div>
+              <div class="text-[11px] font-extrabold text-muted uppercase tracking-wider mb-0.5" data-i18n="hubEyebrow">تصفح حسب القسم</div>
+              <h2 class="font-extrabold text-xl sm:text-2xl text-forest leading-tight" data-i18n="hubHeading">الأقسام الرئيسية</h2>
+            </div>
+            <span id="totalMenuCountBadge" class="font-montserrat text-xs font-extrabold px-3 py-1 rounded-full bg-surface border border-lineWarm text-forest">115 صنف</span>
+          </div>
+
+          <div id="sections-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4"></div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: SECTION DETAIL / DISCOVERY / CLASSIC VIEW                     -->
+    <!-- ===================================================================== -->
+    <div id="view-section" class="hidden">
+
+      <!-- Sticky Top Bar -->
+      <div class="sticky top-0 z-30 bg-[#e4dcd1]/95 backdrop-blur-md border-b border-lineWarm shadow-xs">
+        <div class="max-w-5xl mx-auto px-4 py-2.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" data-action="go-home" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-forest text-white hover:bg-forest-deep text-xs font-extrabold shadow-xs transition-all active:scale-95">
+              <svg class="w-4 h-4 ltr:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+              <span data-i18n="backToSections">الأقسام</span>
+            </button>
+
+            <div class="min-w-0 text-center flex-1">
+              <div class="flex items-center justify-center gap-1.5">
+                <h2 id="secHeaderTitle" class="font-extrabold text-sm sm:text-base text-forest truncate"></h2>
+                <span id="secHeaderCount" class="font-montserrat text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-forest/10 text-forest shrink-0"></span>
+              </div>
+              <p id="secHeaderSub" class="font-montserrat text-[10px] font-bold text-muted uppercase tracking-wider truncate"></p>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="inline-flex rounded-full bg-surface border border-lineWarm p-0.5">
+                <button type="button" id="btnModeCards" data-action="set-view-mode" data-mode="cards" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all">🃏</button>
+                <button type="button" id="btnModeClassic" data-action="set-view-mode" data-mode="classic" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all">📜</button>
+              </div>
+              <button type="button" data-action="toggle-lang" class="w-9 h-9 rounded-full bg-surface border border-lineWarm text-forest font-bold text-[11px] hover:bg-forest hover:text-white transition-all flex items-center justify-center shadow-2xs">
+                <span class="lang-toggle-label">EN</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sub-Category Filter Chips -->
+          <div id="section-subcats" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+          <!-- Temperature Filter Chips -->
+          <div id="section-temp-filters" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+        </div>
+      </div>
+
+      <!-- Items List -->
+      <main id="section-items" class="max-w-5xl mx-auto px-4 pt-5 space-y-8"></main>
+
+      <!-- Prev / Next Section Navigation -->
+      <div id="section-flipper" class="max-w-5xl mx-auto px-4 mt-10"></div>
+
+      <!-- Floating Quick-Jump Drawer Trigger -->
+      <button type="button" data-action="open-drawer" class="fixed bottom-5 end-4 z-40 px-4 py-2.5 rounded-full bg-forest-deep text-surface border border-gold/60 shadow-xl hover:bg-forest text-xs font-extrabold flex items-center gap-2 transition-all active:scale-95">
+        <span class="text-gold-light">☰</span>
+        <span data-i18n="quickSectionsBtn">الأقسام</span>
+      </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="max-w-5xl mx-auto px-4 mt-14 pt-6 border-t border-lineWarm text-center space-y-2.5">
+      <div class="inline-flex items-center gap-2 justify-center">
+        <img id="brandLogoFooter" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACWBAMAAAD+o33wAAAAGFBMVEUeXjn6+/sAAACSuKEvakhci3AAAAAAAAB8dF4WAAAABnRSTlP9/gD8+fYd0GQDAAAJRklEQVR42p2azW7rKhCABwN7I9t7q0+AlXSPlXSP1eb9X+Xwz4DBaY91pdPkxp/nn2EwfLy/1vgHmGv4GBo/gfeUYXD3m4t5zv9g1uFjhXgx9gQ1DP+BGSzkCcBfr9e3EMJ8aqj1DgOWsgl03Rmsf8OAuQFAifLSDbWuMIMj6YoiFgZ/kWZ1pj3E6dIK/oAZgD0VrRlgMOykFVwIY8OEhJsB3L+TMrYCOBn5AgOKvbx5x1u4qA4B9HvMwJgXZaSRIiMFaq3gwsC7oyTI7cZTOP/aNibuagoF6HGgm9SMFmYxKt0RZv0NZrVJ7XSaMgbgj5jVJTUpdUpe+r1SLn4dJqvECmkqV0FLFl9bCmHkJ/wRE2sdNrB0sYuvN0qtkcKRMBJO13qJWYf4O5otI0vz/kKaYUWYsU+5lmbN5Rti0EBDpdrj0DaM89QI1MQc5aqJGS6kwT9kTBuFXk9oX31pokpKLOfbjir+oIeJKlFf7sqLGh1LaYYOZsgBI6pwY8bg84VWcFZpEydpqGgI2JMm2MAX8c8UK0wT0cLg0IEqrSGvKJPJRhM2JH688jlUwjC8JkmCPsxXPofKMjvGjBgzXUUyVG4qVsixWHnVhThQCnNcYORFRkDpJnGBaRgnOQsKnbYrzBQSxeE4K9RKSqnC2Q0TB+MInxREFEYGrBOpMHPhN2+cgCMhxQqMNzA/9VUl12pzmO80wgQjAwrgwwp8oZQ1jg1J6QWXyDoQmhAfwGPZME6VsYw2wv2XbRR8BVinSZUGmqoAcNJQEVNPZ60g6wSmNdSysHNlrdFiuNOG50BKmLQ2HWJkODmrlng2d4+wpRTOWgGqV2xz+iNx5O6FCGE5mSI45aXZG9lphTEk/C/0eAb6qXLe2z9U/vGSQhCyTjTqn4MuLhDxG1sHAT1TRa0QZosYRjLmsIKrrXRXwqSyA0knnoODZtfYz4xX7kqYMRoHyrqnvN1iZi/cubVVLw6BtYJSJ+W1ik5frFw/D9HAoNUCY/ydevNmDdaZyXn/EqvXa4s+sJvRqJO3hzxsYGgVxGltg3JpfwRxnG0yxiSvrXeGoVWQeTtj8LIXItAplb4ydcFqoblZwT1GkWsMeBXXjLGOomIy/xgzRR3hjBmjx1+2QXgkDHKUsQixNiSTZN4MZ8wcMWPc31vjgDeNyTnmtbLWtxWSNOqNc0LMKoORKmFCsbF3inEXk/3jGL2rxgYGgnHIGC1jPR6kMVtT+2gTtNq6Oab5WamRBcwxA0vmNtJ4i/8YWXfr8plM8BVjXcPzWZauJTqZOOeWmN0+15THmZo0Ujndzwtyutd7M1SSFQZ/kyEZD0nYJE4ZqViFsZE0BgzkUuGlsTqT2fvvqZIMxtJkepaZEDBGfvcoHTCrv8dsut3tjIYN7uEKqtGtWEythZ0E2+QxUGLS5s1g4NNXscmyTBknS1LMDRukrQezx8wlRu0e/Ejb9sMkqJUal7HR9sdWEbfmkZTvHkOc6aaEcZtcprgzMnaW/e1LONPoohxHDPiarx5o426+Yhx0bk9nX1GUc22go47QSMLceIeMjzyM4DYs9O0zVfsxJRNzolORXBUwiwtsk08BE3oPpahFMlxojsUC5oiRuIjNzAZkno44vwn5Jf2Ag6CVxRL21A4IvI8zP9F2iDUpTvNshDmKFWfPNZhawib4HDB5e8TdvsfGyPPO0DxCQZy3sGwEdlPWNPscLD/jbY7rIxZld6eIk6c/j1EX+6LZ3V5KY+oVc1EvqQyBc1Mphsq5TXAJdblNULfgHOUpt9sdgnEQxjg9BMcT9TZLqCYYM9mP0j9YnzBcRl2mvDIuIUfGQsbRW0L+8C+ItnnE+cSDRyHyar+ERQnbRir18MoY06fwTmZ60DRCScv0gr6JGBOoLkTsjnACfuM6Fg0rF6ch5X3QbgnDC9u4VZLe4r7SLYkvU5IZ+FmU9skRyt8hCmnQxv8VIk2GQKChc6B+YaTWgzE/b7gt3EQ5Pxi1N4ybrYWO0Qn1Y9V9uOSotiVh4R/xnn/RURiT0mFEHA1NTX3m1WY2YGi559sX8Bi4SWrrBEpdkwtOmqOBgUIa00KoOCP8/LZByBNG36zn2WnPtoR2Bm9kDxFihDL25ToFEjHUlJCHlKd9aDBt0TRtZuXwk0YjhjGrfYyXltt4plR1pLHLPca8aKQIZTLQLBSLXx6cRPy8Ea2mOavH2NXSx8a9sWvWZ8zcwJh9FNx8U79Uv9eANwnX0pguS0lH4eXMBJXsrd+PxsXXrr7y4TOPd55axY1uYIwE989wC+3YYBeiOz+J0jyE/A5jwp4pSafl9xjXbX0j9t6zwYWFV99tkemngxk7GGhh7FhBmprwqoVfFM6Y7mhp9X3xjixxFLKoavhX7WVzQ7sWAleYXXz+QMPIuhqVeQzvYOatcEri3OsRV9gIIcx+nrxEEPtyoYz8kaUZikgvRx0jLfosh3o+G3O7IM2epSmiWMfDJbi63O5uxV6oxpnGlkdv6IenfwHD0BiMVOG3dUaZeKYZ9+FbNvHXaRD1RhyE2dPD93K+hjuI/nA+zihoiuJd3LcqqXqT1TMmt76knEWNxTiid+KQ5jcHevYCBeYQ11qFMRCqA6G/lFAM6cSlOCse2LEU9odrlcgpHnVfJ4+pBjI++rcoHmkvKWfMkLWKMWTa6W8nXT48Xvo6odEqS4+kQQembedGOoWzmMtDNS0eq4ETXuX6OsUJbdZKoXynN9Iv48U0HdCJx4ZH1KI/1epjyr1AvVZduKqYXldasY44Z4oqR/JrPp6dGyN+0YlA1jyuYPGZPUy9JCg4HeVgcXgPI7hqHuBBea5Eguiky5l060gIylOuuFuAr5t4qxh62QSqA0CSs6dL4ufjMqhPAGMW2laWfV/H4do6dBvCiU+5vrYwy9XZ3bri9X7SfpH9op3wYZ2TxDg4RpVBautf9ZIFhYUAHnpnvg09brpiN1SqT6DzOPncWNWf1/4JdIszlT3S8ovz8HjE/2h1wOUafP2uQMy5BqbYdX9cvkeRT/m3cz+ucuF69/5N5tBzW5/ateHt20D5DQj2TXpnvev7N6UG9A7Ek39Xr6h4ym9e/8Kc5sq0/u6dtmtOi9J7qeiPlA5m+Oi3RH95bRA+1vay3/19983FM8iUpI+/YQzkowQNjt25/gFiw9sF8ha5ZwAAAABJRU5ErkJggg==" alt="Craft Coffee" class="w-7 h-7 object-contain opacity-90">
+        <p class="font-montserrat font-extrabold text-xs tracking-[0.14em] uppercase text-forest">
+          CRAFT COFFEE — SPECIALITY COFFEE &amp; MORE
+        </p>
+      </div>
+      <p id="footerSummaryText" class="text-xs text-muted">جميع الأسعار بالجنيه المصري (EGP) • 115 صنف</p>
+      
+    </footer>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- QUICK-JUMP SECTIONS DRAWER                                                -->
+  <!-- ========================================================================= -->
+  <div id="drawer-modal" class="drawer-backdrop fixed inset-0 z-50 items-end sm:items-center justify-center bg-espresso/55 backdrop-blur-xs p-0 sm:p-4" aria-hidden="true" data-action="close-drawer-backdrop">
+    <div class="bg-surface w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-lineWarm shadow-2xl overflow-hidden anim-sheet">
+      <div class="px-5 py-4 border-b border-lineWarm bg-kraftLight/70 flex items-center justify-between">
+        <h3 class="font-extrabold text-base text-forest" data-i18n="jumpToSectionTitle">انتقل سريعاً إلى قسم</h3>
+        <button type="button" data-action="close-drawer" class="w-8 h-8 rounded-full bg-surface border border-lineWarm text-espresso flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div id="drawer-list" class="p-4 grid grid-cols-2 gap-2.5 max-h-[65vh] overflow-y-auto"></div>
+      <div class="px-4 pb-4">
+        <button type="button" data-action="go-home" class="w-full py-2.5 rounded-2xl bg-forest/10 text-forest hover:bg-forest hover:text-white font-extrabold text-xs transition-all">
+          🏠 <span data-i18n="backHomeFull">العودة للواجهة الرئيسية والعروض</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- DISPLAY-ONLY ITEM DETAIL MODAL (ZERO CART / ZERO EDIT BUTTONS)            -->
+  <!-- ========================================================================= -->
+  <div id="item-modal" class="modal-backdrop fixed inset-0 z-50 items-end sm:items-center justify-center bg-espresso/60 backdrop-blur-xs p-0 sm:p-4" aria-hidden="true" data-action="close-item-backdrop">
+    <div class="bg-surface w-full sm:max-w-md max-h-[90vh] rounded-t-3xl sm:rounded-3xl border border-lineWarm shadow-2xl flex flex-col overflow-hidden anim-sheet">
+      <div id="item-modal-body" class="overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- OWNER MANAGEMENT PANEL (COMPLETELY STRIPPED IN EXPORTED CUSTOMER BUILD)   -->
+  <!-- ========================================================================= -->
+  
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[70] bg-espresso text-surface px-4 py-2.5 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2">
+    <span class="text-gold-light">✓</span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. CONSTANTS, EMBEDDED LOGO & SECTION METADATA
+      // =========================================================================
+      const BRAND_LOGO_URI = "data:image/png;base64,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";
+      const STORAGE_KEY = 'craft_menu_v5';
+      const KNOWN_SIGNATURE_CODES = new Set([
+        'CC-019', 'CC-040', 'CC-041', 'CC-042', 'CC-052',
+        'CC-059', 'CC-060', 'CC-070', 'CC-075', 'CC-078', 'CC-079', 'CC-085', 'CC-086'
+      ]);
+
+      const MAIN_SECTIONS = [
+        {
+          id: 'Coffee',
+          ar: 'القهوة',
+          en: 'Coffee',
+          subAr: 'كلاسيك • إسبريسو • فرابيه • V60',
+          subEn: 'Classic • Espresso • Frappe • V60',
+          cardBg: 'from-[#faf6ef] to-[#ece3d4]',
+          iconBg: 'bg-[#205f3b]/12 text-[#16462b]',
+          badgeBg: 'bg-[#205f3b] text-white',
+          border: 'border-[#c8bba4] hover:border-[#205f3b]',
+          svg: '<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8h1.5a3 3 0 0 1 0 6H17M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8Z"/><path stroke-linecap="round" d="M8.5 4.8c0-1 .7-1.6.7-2.6M12.5 4.8c0-1 .7-1.6.7-2.6"/><path stroke-linecap="round" d="M4 21h14"/></svg>'
+        },
+        {
+          id: 'Non-Coffee',
+          ar: 'مشروبات غير القهوة',
+          en: 'Non-Coffee',
+          subAr: 'ماتشا • سبيشيال • أعشاب • شاي',
+          subEn: 'Matcha • Special Made • Herbs • Tea',
+          cardBg: 'from-[#f8fbf8] to-[#e4efe6]',
+          iconBg: 'bg-[#2d6d46]/14 text-[#205f3b]',
+          badgeBg: 'bg-[#2d6d46] text-white',
+          border: 'border-[#c1d6c6] hover:border-[#205f3b]',
+          svg: '<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3C7 7 5 11 5 14a7 7 0 0 0 14 0c0-3-2-7-7-11Z"/><path stroke-linecap="round" d="M12 10v9m0-5 3-2.5M12 15.5l-2.5-2"/></svg>'
+        },
+        {
+          id: 'Cold Drinks',
+          ar: 'مشروبات باردة',
+          en: 'Cold Drinks',
+          subAr: 'بوبا • ميلك شيك • عصائر • موكتيلز',
+          subEn: 'Boba • Milkshake • Fruits • Mocktails',
+          cardBg: 'from-[#f6fafb] to-[#dfedf0]',
+          iconBg: 'bg-[#166d7e]/14 text-[#135c6b]',
+          badgeBg: 'bg-[#166d7e] text-white',
+          border: 'border-[#bcd5dc] hover:border-[#166d7e]',
+          svg: '<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 8h11l-1.2 11a2 2 0 0 1-2 1.8H9.7a2 2 0 0 1-2-1.8L6.5 8Z"/><path stroke-linecap="round" d="M5 8h14M14.5 3l-2 5"/><circle cx="10" cy="16" r="1" fill="currentColor"/><circle cx="13.5" cy="17.5" r="1" fill="currentColor"/></svg>'
+        },
+        {
+          id: 'Bakery & Desserts',
+          ar: 'مخبوزات وحلويات',
+          en: 'Bakery & Desserts',
+          subAr: 'كورواسون • ساندوتشات • وافل • حلويات',
+          subEn: 'Croissant • Sandwiches • Waffles • Desserts',
+          cardBg: 'from-[#fdf8f0] to-[#f2e0c9]',
+          iconBg: 'bg-[#b36c2e]/14 text-[#93531c]',
+          badgeBg: 'bg-[#a65f22] text-white',
+          border: 'border-[#dec3a3] hover:border-[#a65f22]',
+          svg: '<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 15.5C4 10.8 7.6 7 12 7s8 3.8 8 8.5c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3Z"/><path stroke-linecap="round" d="M9.5 7.5 8 18.5M14.5 7.5 16 18.5"/></svg>'
+        },
+        {
+          id: 'Offers',
+          ar: 'العروض المميزة',
+          en: 'Offers',
+          subAr: 'عروض الفطار • عروض الحلويات',
+          subEn: 'Brew & Brunch • Dessert Offers',
+          cardBg: 'from-[#16462b] to-[#123621]',
+          iconBg: 'bg-[#e4c274]/20 text-[#e4c274]',
+          badgeBg: 'bg-[#c89d54] text-[#231f1d]',
+          border: 'border-[#c89d54]/60 hover:border-[#e4c274]',
+          dark: true,
+          svg: '<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.2 6.8 19l1-5.8-4.3-4.1 5.9-.8L12 3Z"/></svg>'
+        },
+        {
+          id: 'Ground Coffee',
+          ar: 'البن والقهوة المطحونة',
+          en: 'Ground Coffee',
+          subAr: '100g • 250g حبوب ومطحون',
+          subEn: '100g • 250g Beans & Ground',
+          cardBg: 'from-[#faf5ef] to-[#e7d8c9]',
+          iconBg: 'bg-[#6b4423]/14 text-[#5a3619]',
+          badgeBg: 'bg-[#6b4423] text-white',
+          border: 'border-[#d4bca7] hover:border-[#6b4423]',
+          svg: '<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6.5" ry="9" transform="rotate(-24 12 12)"/><path stroke-linecap="round" d="M9.5 4.8c2.2 4.5 2.8 9.7 5 14.4"/></svg>'
+        },
+        {
+          id: 'Adds',
+          ar: 'الإضافات',
+          en: 'Adds',
+          subAr: 'شوت إسبريسو • لبن نباتي • صوصات • بوبا',
+          subEn: 'Extra Shot • Milk • Sauces • Boba',
+          cardBg: 'from-[#f8f3ec] to-[#e8dfd1]',
+          iconBg: 'bg-[#205f3b]/12 text-[#205f3b]',
+          badgeBg: 'bg-[#205f3b] text-white',
+          border: 'border-[#d3c6b2] hover:border-[#205f3b]',
+          fullWidth: true,
+          svg: '<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 8v8M8 12h8"/></svg>'
+        }
+      ];
+
+      const CATEGORY_AR = {
+        'Classic Coffee': 'قهوة كلاسيك',
+        'Espresso': 'إسبريسو',
+        'Frappe': 'فرابيه',
+        'Specialty Coffee (V60)': 'قهوة مختصة (V60)',
+        'Matcha': 'ماتشا',
+        'Special Made': 'مشروبات سبيشيال',
+        'Natural Herbs': 'أعشاب طبيعية',
+        'Tea': 'الشاي',
+        'Boba Corner': 'ركن البوبا',
+        'Milkshake': 'ميلك شيك',
+        'Fruits & Smoothie': 'عصائر وسموزي',
+        'Mocktails': 'موكتيلز',
+        'Soft Drinks': 'مشروبات غازية ومياه',
+        'Croissant': 'كورواسون',
+        'Sandwiches': 'ساندوتشات',
+        'Waffles & Pancakes': 'وافل وبان كيك',
+        'Desserts': 'حلويات',
+        'Brew & Brunch Offers': 'عروض الفطار',
+        'Dessert Offers': 'عروض الحلويات',
+        'Ground Coffee & Beans': 'البن المطحون والحبوب',
+        'Extras & Add-ons': 'الإضافات'
+      };
+
+      const I18N = {
+        ar: {
+          digitalMenuPill: 'المنيو الرقمي',
+          previewAsCustomer: 'معاينة كعميل',
+          manageMenuShort: 'إدارة المنيو',
+          searchPlaceholder: 'ابحث عن مشروبك أو أكلك المفضل...',
+          moodSig: 'مختارات كرافت',
+          moodHot: 'مشروبات ساخنة',
+          moodIced: 'مشروبات مثلجة',
+          moodClassic: 'المنيو الكلاسيكي',
+          offersEyebrow: 'عروض كرافت المميزة',
+          offersHeading: 'عروض الفطار والحلويات',
+          viewAll: 'عرض الكل',
+          hubEyebrow: 'تصفح حسب القسم',
+          hubHeading: 'الأقسام الرئيسية',
+          backToSections: 'الأقسام',
+          quickSectionsBtn: 'الأقسام',
+          jumpToSectionTitle: 'انتقل سريعاً إلى قسم',
+          backHomeFull: 'العودة للواجهة الرئيسية والعروض',
+          egp: 'ج.م',
+          offerPrice: 'سعر العرض',
+          bobaBanner: 'أولاً: اختر النكهة (كوفي - بيري - فراولة...) • ثانياً: اختر طريقة التقديم',
+          prevSection: 'القسم السابق',
+          nextSection: 'القسم التالي',
+          allLabel: 'الكل',
+          noResults: 'لا توجد أصناف مطابقة لبحثك',
+          clearSearchBtn: 'مسح البحث',
+          priceBreakdownTitle: 'الأسعار المتاحة',
+          manageMenuFooter: 'إدارة المنيو وتصدير نسخة العملاء'
+        },
+        en: {
+          digitalMenuPill: 'Digital Menu',
+          previewAsCustomer: 'Customer Preview',
+          manageMenuShort: 'Manage Menu',
+          searchPlaceholder: 'Search coffee, matcha, waffles, offers...',
+          moodSig: 'Craft Signatures',
+          moodHot: 'Hot Drinks',
+          moodIced: 'Iced Drinks',
+          moodClassic: 'Classic Menu',
+          offersEyebrow: 'CRAFT SPECIAL OFFERS',
+          offersHeading: 'Brew, Brunch & Dessert Combos',
+          viewAll: 'View All',
+          hubEyebrow: 'BROWSE BY SECTION',
+          hubHeading: 'Main Sections',
+          backToSections: 'Sections',
+          quickSectionsBtn: 'Sections',
+          jumpToSectionTitle: 'Quick Jump to Section',
+          backHomeFull: 'Back to Home & Offers',
+          egp: 'EGP',
+          offerPrice: 'Offer Price',
+          bobaBanner: 'First: Choose your flavor (Coffee, Berry, Strawberry...) • Then: Choose how you want to drink it',
+          prevSection: 'Previous Section',
+          nextSection: 'Next Section',
+          allLabel: 'All',
+          noResults: 'No menu items match your search',
+          clearSearchBtn: 'Clear Search',
+          priceBreakdownTitle: 'Available Prices',
+          manageMenuFooter: 'Manage Menu & Export Customer Version'
+        }
+      };
+
+      // =========================================================================
+      // 2. BUILD MODE LOCK & STATE
+      // =========================================================================
+      let IS_CUSTOMER_LOCKED = false;
+      try {
+        const urlCustomer = new URLSearchParams(window.location.search).get('customer') === '1';
+        IS_CUSTOMER_LOCKED = Boolean(window.CRAFT_CONFIG && window.CRAFT_CONFIG.customerBuild) || urlCustomer;
+      } catch (e) {
+        IS_CUSTOMER_LOCKED = Boolean(window.CRAFT_CONFIG && window.CRAFT_CONFIG.customerBuild);
+      }
+
+      const state = {
+        items: [],
+        sheetCsvUrl: (window.CRAFT_CONFIG && window.CRAFT_CONFIG.sheetCsvUrl) || '',
+        lang: 'ar',
+        currentView: 'home',   // 'home' | 'section'
+        activeSection: null,   // section id | 'SIGNATURE' | 'HOT' | 'ICED' | 'ALL_CLASSIC'
+        activeSubcat: 'ALL',
+        activeTemp: 'ALL',
+        viewMode: 'cards',     // 'cards' | 'classic'
+        searchQuery: ''
+      };
+
+      // =========================================================================
+      // 3. SAFE HELPERS
+      // =========================================================================
+      function esc(v) {
+        return String(v ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizeTemp(tag) {
+        const up = String(tag || '').trim().toUpperCase().replace(/\s+/g, ' ');
+        if (up === 'HOT ONLY') return 'HOT ONLY';
+        if (up === 'ICED ONLY') return 'ICED ONLY';
+        if (up === 'HOT / ICED' || up === 'HOT/ICED') return 'HOT / ICED';
+        return '';
+      }
+
+      function isSignatureItem(item) {
+        return Boolean(item.sig) || /signature|special/i.test(item.t || '');
+      }
+
+      function getSignatureLabel(item) {
+        if (!isSignatureItem(item)) return '';
+        return /craft special/i.test(item.t || '') ? 'CRAFT SPECIAL' : 'CRAFT SIGNATURE';
+      }
+
+      function renderTempBadge(item, compact) {
+        const temp = normalizeTemp(item.t);
+        const isAr = state.lang === 'ar';
+        if (temp === 'HOT ONLY') {
+          const txt = compact ? (isAr ? 'ساخن' : 'HOT') : (isAr ? 'ساخن فقط' : 'HOT ONLY');
+          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold border bg-temp-hotBg text-temp-hotText border-temp-hotBorder whitespace-nowrap">🔥 ${txt}</span>`;
+        }
+        if (temp === 'ICED ONLY') {
+          const txt = compact ? (isAr ? 'مثلج' : 'ICED') : (isAr ? 'مثلج فقط' : 'ICED ONLY');
+          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold border bg-temp-icedBg text-temp-icedText border-temp-icedBorder whitespace-nowrap">❄️ ${txt}</span>`;
+        }
+        if (temp === 'HOT / ICED') {
+          const txt = compact ? (isAr ? 'ساخن/مثلج' : 'HOT/ICED') : (isAr ? 'ساخن / مثلج' : 'HOT / ICED');
+          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold border bg-temp-bothBg text-temp-bothText border-temp-bothBorder whitespace-nowrap">🔥❄️ ${txt}</span>`;
+        }
+        if (/craft special/i.test(item.t || '')) {
+          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold border bg-gold-pale text-gold-dark border-gold/45 whitespace-nowrap">✦ Craft Special</span>`;
+        }
+        if (item.t === 'Offer') {
+          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold border bg-gold-pale text-gold-dark border-gold/45 whitespace-nowrap">✨ ${isAr ? 'عرض' : 'Offer'}</span>`;
+        }
+        return '';
+      }
+
+      function getPriceEntries(item) {
+        const isAr = state.lang === 'ar';
+        const tag = String(item.t || '').trim();
+        const hasR = item.r !== null && item.r !== undefined && item.r !== '';
+        const hasL = item.l !== null && item.l !== undefined && item.l !== '';
+        const hasU = item.u !== null && item.u !== undefined && item.u !== '';
+
+        if (tag === '100g / 250g') {
+          const out = [];
+          if (hasR) out.push({ short: '100g', label: '100g', price: item.r });
+          if (hasL) out.push({ short: '250g', label: '250g', price: item.l });
+          return out;
+        }
+        if (tag === '6 pcs / 10 pcs') {
+          const out = [];
+          if (hasR) out.push({ short: isAr ? '6 قطع' : '6 pcs', label: isAr ? '6 قطع' : '6 pcs', price: item.r });
+          if (hasL) out.push({ short: isAr ? '10 قطع' : '10 pcs', label: isAr ? '10 قطع' : '10 pcs', price: item.l });
+          return out;
+        }
+        if (tag === '5 pcs / 10 pcs') {
+          const out = [];
+          if (hasR) out.push({ short: isAr ? '5 قطع' : '5 pcs', label: isAr ? '5 قطع' : '5 pcs', price: item.r });
+          if (hasL) out.push({ short: isAr ? '10 قطع' : '10 pcs', label: isAr ? '10 قطع' : '10 pcs', price: item.l });
+          return out;
+        }
+        if (hasR && hasL) {
+          return [
+            { short: 'R', label: isAr ? 'عادي (R)' : 'Regular (R)', price: item.r },
+            { short: 'L', label: isAr ? 'كبير (L)' : 'Large (L)', price: item.l }
+          ];
+        }
+        if (hasR) {
+          const plain = item.c === 'CC-073';
+          return [{ short: plain ? '' : 'R', label: plain ? (isAr ? 'السعر' : 'Price') : (isAr ? 'عادي (R)' : 'Regular (R)'), price: item.r, unitOnly: plain }];
+        }
+        if (hasL) return [{ short: 'L', label: isAr ? 'كبير (L)' : 'Large (L)', price: item.l }];
+        if (hasU) return [{ short: '', label: isAr ? 'السعر' : 'Price', price: item.u, unitOnly: true }];
+        return [];
+      }
+
+      function getSectionMeta(secId) {
+        return MAIN_SECTIONS.find(s => s.id === secId) || {
+          id: secId, ar: secId, en: secId, subAr: '', subEn: '',
+          cardBg: 'from-[#faf6ef] to-[#ece3d4]',
+          iconBg: 'bg-forest/10 text-forest',
+          badgeBg: 'bg-forest text-white',
+          border: 'border-lineWarm',
+          svg: MAIN_SECTIONS[0].svg
+        };
+      }
+
+      function getActiveSectionsList() {
+        const list = [...MAIN_SECTIONS];
+        const known = new Set(list.map(s => s.id));
+        state.items.forEach(item => {
+          if (item.s && !known.has(item.s)) {
+            known.add(item.s);
+            list.push(getSectionMeta(item.s));
+          }
+        });
+        return list.filter(sec => state.items.some(i => i.s === sec.id));
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const txt = document.getElementById('toastMessage');
+        if (!toast || !txt) return;
+        txt.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+      }
+
+      function saveOwnerStorage() {
+        if (IS_CUSTOMER_LOCKED) return;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            items: state.items,
+            sheetCsvUrl: state.sheetCsvUrl
+          }));
+        } catch (e) {
+          showToast('مساحة المتصفح ممتلئة — احفظ عبر التصدير');
+        }
+      }
+
+      function loadEmbeddedItems() {
+        const el = document.getElementById('craft-menu-data');
+        if (!el) return [];
+        try {
+          const parsed = JSON.parse(el.textContent || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      // =========================================================================
+      // 4. VIEW SWITCHING (100% SAFE ON file:// AND HOSTED)
+      // =========================================================================
+      function openSection(secId) {
+        state.currentView = 'section';
+        state.activeSection = secId;
+        state.activeSubcat = 'ALL';
+        state.activeTemp = 'ALL';
+        state.viewMode = (secId === 'ALL_CLASSIC') ? 'classic' : 'cards';
+
+        const vHome = document.getElementById('view-home');
+        const vSec = document.getElementById('view-section');
+        if (vHome) vHome.classList.add('hidden');
+        if (vSec) vSec.classList.remove('hidden');
+
+        closeDrawer();
+        renderSectionView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function goHome() {
+        state.currentView = 'home';
+        state.activeSection = null;
+        state.activeSubcat = 'ALL';
+        state.activeTemp = 'ALL';
+
+        const vHome = document.getElementById('view-home');
+        const vSec = document.getElementById('view-section');
+        if (vSec) vSec.classList.add('hidden');
+        if (vHome) vHome.classList.remove('hidden');
+
+        closeDrawer();
+        renderHomeView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // =========================================================================
+      // 5. RENDERERS: HOME VIEW
+      // =========================================================================
+      function applyI18n() {
+        const t = I18N[state.lang];
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+        document.querySelectorAll('.lang-toggle-label').forEach(el => {
+          el.textContent = state.lang === 'ar' ? 'EN' : 'عربي';
+        });
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (t[key]) el.textContent = t[key];
+        });
+        const searchInp = document.getElementById('global-search');
+        if (searchInp) searchInp.placeholder = t.searchPlaceholder;
+        const footerTxt = document.getElementById('footerSummaryText');
+        if (footerTxt) {
+          footerTxt.textContent = state.lang === 'ar'
+            ? `جميع الأسعار بالجنيه المصري (EGP) • ${state.items.length} صنف`
+            : `All prices in Egyptian Pounds (EGP) • ${state.items.length} items`;
+        }
+      }
+
+      function renderHomeView() {
+        applyI18n();
+        const sigCountEl = document.getElementById('moodSigCount');
+        if (sigCountEl) sigCountEl.textContent = state.items.filter(isSignatureItem).length;
+
+        const totalBadge = document.getElementById('totalMenuCountBadge');
+        if (totalBadge) {
+          totalBadge.textContent = state.lang === 'ar' ? `${state.items.length} صنف` : `${state.items.length} Items`;
+        }
+
+        const hasSearch = Boolean(state.searchQuery.trim());
+        const hubContent = document.getElementById('home-hub-content');
+        const searchResults = document.getElementById('search-results');
+        if (hubContent) hubContent.classList.toggle('hidden', hasSearch);
+        if (searchResults) searchResults.classList.toggle('hidden', !hasSearch);
+
+        if (hasSearch) {
+          renderSearchResults();
+          return;
+        }
+
+        renderOffersTrack();
+        renderSectionsGrid();
+      }
+
+      function renderOffersTrack() {
+        const offers = state.items.filter(i => i.s === 'Offers');
+        const wrap = document.getElementById('offers-showcase');
+        const track = document.getElementById('offers-track');
+        const t = I18N[state.lang];
+        if (!wrap || !track) return;
+
+        wrap.classList.toggle('hidden', offers.length === 0);
+        track.innerHTML = offers.map(item => {
+          const prices = getPriceEntries(item);
+          const price = prices.length ? prices[0].price : '';
+          const isDessert = item.cat.toLowerCase().includes('dessert');
+          const badge = isDessert
+            ? (state.lang === 'ar' ? '🍰 عرض حلويات' : '🍰 Dessert Offer')
+            : (state.lang === 'ar' ? '🥐 عرض فطار' : '🥐 Brunch Offer');
+
+          return `
+            <article data-action="open-item" data-code="${esc(item.c)}" class="offer-card snap-start shrink-0 w-[280px] sm:w-[300px] rounded-3xl overflow-hidden cursor-pointer flex flex-col justify-between text-surface">
+              ${item.img ? `
+                <div class="w-full h-36 bg-forest-deep overflow-hidden relative">
+                  <img src="${esc(item.img)}" alt="${esc(item.en)}" loading="lazy" class="w-full h-full object-cover" />
+                  <span class="absolute top-2.5 start-2.5 px-2.5 py-0.5 rounded-full bg-forest-deep/85 text-gold-light text-[10px] font-extrabold border border-gold/40">${badge}</span>
+                </div>
+              ` : ''}
+              <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                <div class="space-y-1.5">
+                  ${!item.img ? `
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="px-2.5 py-0.5 rounded-full bg-gold/20 text-gold-light border border-gold/40 text-[10px] font-extrabold">${badge}</span>
+                      <span class="font-montserrat text-[10px] font-bold text-forest-sage/85">${esc(item.c)}</span>
+                    </div>
+                  ` : ''}
+                  <h3 class="font-montserrat font-extrabold text-sm sm:text-base text-white uppercase leading-snug">${esc(item.en)}</h3>
+                  <p class="text-xs text-surface/85 leading-relaxed">${esc(item.ar)}</p>
+                  ${item.n ? `<div class="pt-1"><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-gold-pale text-gold-dark text-[10px] font-extrabold">📌 ${esc(item.n)}</span></div>` : ''}
+                </div>
+                <div class="pt-2.5 border-t border-white/15 flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-forest-sage">${t.offerPrice}</span>
+                  <span class="px-3.5 py-1 rounded-full bg-gradient-to-r from-gold to-gold-light text-espresso font-montserrat font-extrabold text-sm shadow-sm">
+                    ${price} <span class="text-[10px] font-cairo font-extrabold">${t.egp}</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderSectionsGrid() {
+        const grid = document.getElementById('sections-grid');
+        if (!grid) return;
+        const sections = getActiveSectionsList();
+        const isAr = state.lang === 'ar';
+
+        grid.innerHTML = sections.map(sec => {
+          const count = state.items.filter(i => i.s === sec.id).length;
+          const title = isAr ? sec.ar : sec.en;
+          const subTitle = isAr ? sec.en : sec.ar;
+          const tags = isAr ? sec.subAr : sec.subEn;
+          const isDark = Boolean(sec.dark);
+
+          if (sec.fullWidth) {
+            return `
+              <button type="button" data-action="open-section" data-section="${esc(sec.id)}" class="hub-card col-span-full text-start rounded-3xl p-4 sm:p-5 bg-gradient-to-br ${sec.cardBg} border ${sec.border} shadow-xs flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-12 h-12 rounded-2xl ${sec.iconBg} flex items-center justify-center shrink-0">${sec.svg}</div>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h3 class="font-extrabold text-base text-forest leading-tight">${esc(title)}</h3>
+                      <span class="font-montserrat text-[10px] font-bold text-muted uppercase">${esc(subTitle)}</span>
+                    </div>
+                    <p class="text-xs text-muted mt-0.5 truncate">${esc(tags)}</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="font-montserrat text-xs font-extrabold px-2.5 py-1 rounded-full ${sec.badgeBg}">${count}</span>
+                  <span class="w-8 h-8 rounded-full bg-surface border border-lineWarm text-forest flex items-center justify-center">
+                    <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                  </span>
+                </div>
+              </button>
+            `;
+          }
+
+          return `
+            <button type="button" data-action="open-section" data-section="${esc(sec.id)}" class="hub-card text-start rounded-3xl p-4 sm:p-5 bg-gradient-to-br ${sec.cardBg} border ${sec.border} shadow-xs flex flex-col justify-between gap-4">
+              <div class="flex items-start justify-between gap-2">
+                <div class="p-2.5 rounded-2xl ${sec.iconBg} flex items-center justify-center">${sec.svg}</div>
+                <span class="font-montserrat text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${sec.badgeBg}">${count}</span>
+              </div>
+              <div class="space-y-1">
+                <h3 class="font-extrabold text-base sm:text-lg leading-tight ${isDark ? 'text-white' : 'text-espresso'}">${esc(title)}</h3>
+                <p class="font-montserrat text-[10px] font-bold uppercase tracking-wider ${isDark ? 'text-gold-light' : 'text-forest'}">${esc(subTitle)}</p>
+                <p class="text-[11px] leading-relaxed pt-0.5 ${isDark ? 'text-surface/80' : 'text-muted'}">${esc(tags)}</p>
+              </div>
+              <div class="flex items-center justify-end">
+                <span class="w-7 h-7 rounded-full flex items-center justify-center ${isDark ? 'bg-white/15 text-gold-light' : 'bg-surface/90 border border-lineWarm text-forest'}">
+                  <svg class="w-3.5 h-3.5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </span>
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderSearchResults() {
+        const container = document.getElementById('search-results');
+        if (!container) return;
+        const q = state.searchQuery.trim().toLowerCase();
+        const t = I18N[state.lang];
+
+        const matches = state.items.filter(item => {
+          const hay = `${item.c} ${item.en} ${item.ar} ${item.cat} ${CATEGORY_AR[item.cat] || ''} ${item.s} ${item.t || ''} ${item.n || ''}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (!matches.length) {
+          container.innerHTML = `
+            <div class="menu-card rounded-3xl p-10 text-center space-y-3">
+              <div class="text-4xl">☕</div>
+              <p class="font-bold text-espresso">${t.noResults}</p>
+              <button type="button" data-action="clear-search" class="px-5 py-2.5 rounded-xl bg-forest text-white text-xs font-extrabold">${t.clearSearchBtn}</button>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h2 class="font-extrabold text-base text-forest">${state.lang === 'ar' ? `نتائج البحث (${matches.length})` : `Search Results (${matches.length})`}</h2>
+            <button type="button" data-action="clear-search" class="text-xs font-bold text-muted hover:text-forest">${t.clearSearchBtn}</button>
+          </div>
+          ${renderModernCardsGrid(matches)}
+        `;
+      }
+
+      // =========================================================================
+      // 6. RENDERERS: SECTION DETAIL VIEW
+      // =========================================================================
+      function getBaseSectionItems() {
+        const sec = state.activeSection;
+        if (sec === 'SIGNATURE') return state.items.filter(isSignatureItem);
+        if (sec === 'HOT') return state.items.filter(i => ['HOT ONLY', 'HOT / ICED'].includes(normalizeTemp(i.t)));
+        if (sec === 'ICED') return state.items.filter(i => ['ICED ONLY', 'HOT / ICED'].includes(normalizeTemp(i.t)));
+        if (sec === 'ALL_CLASSIC') return [...state.items];
+        return state.items.filter(i => i.s === sec);
+      }
+
+      function renderSectionView() {
+        applyI18n();
+        const baseItems = getBaseSectionItems();
+        const isAr = state.lang === 'ar';
+        const t = I18N[state.lang];
+        const sec = state.activeSection;
+
+        let title = '';
+        let sub = '';
+        if (sec === 'SIGNATURE') {
+          title = isAr ? 'مختارات كرافت' : 'Craft Signatures';
+          sub = 'CRAFT SIGNATURES';
+        } else if (sec === 'HOT') {
+          title = isAr ? 'المشروبات الساخنة' : 'Hot Drinks';
+          sub = 'HOT ONLY & HOT / ICED';
+        } else if (sec === 'ICED') {
+          title = isAr ? 'المشروبات المثلجة' : 'Iced Drinks';
+          sub = 'ICED ONLY & HOT / ICED';
+        } else if (sec === 'ALL_CLASSIC') {
+          title = isAr ? 'المنيو الكلاسيكي الكامل' : 'Full Classic Menu';
+          sub = 'CRAFT COFFEE — FULL MENU';
+        } else {
+          const meta = getSectionMeta(sec);
+          title = isAr ? meta.ar : meta.en;
+          sub = isAr ? meta.en : meta.ar;
+        }
+
+        document.getElementById('secHeaderTitle').textContent = title;
+        document.getElementById('secHeaderSub').textContent = sub;
+
+        // Mode Toggle Active Styling
+        const btnCards = document.getElementById('btnModeCards');
+        const btnClassic = document.getElementById('btnModeClassic');
+        if (btnCards && btnClassic) {
+          btnCards.className = `px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all ${state.viewMode === 'cards' ? 'bg-forest text-white' : 'text-muted'}`;
+          btnClassic.className = `px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all ${state.viewMode === 'classic' ? 'bg-forest text-white' : 'text-muted'}`;
+        }
+
+        // Subcategory Chips
+        const subcatsEl = document.getElementById('section-subcats');
+        const cats = [...new Set(baseItems.map(i => i.cat))];
+        if (cats.length > 1) {
+          subcatsEl.classList.remove('hidden');
+          subcatsEl.innerHTML = [
+            `<button type="button" data-action="select-subcat" data-subcat="ALL" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition-all ${state.activeSubcat === 'ALL' ? 'bg-forest text-white border-forest' : 'bg-surface text-espresso border-lineWarm'}">${t.allLabel}</button>`,
+            ...cats.map(cat => {
+              const label = isAr ? (CATEGORY_AR[cat] || cat) : cat;
+              const active = state.activeSubcat === cat;
+              return `<button type="button" data-action="select-subcat" data-subcat="${esc(cat)}" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition-all ${active ? 'bg-forest text-white border-forest' : 'bg-surface text-espresso border-lineWarm'}">${esc(label)}</button>`;
+            })
+          ].join('');
+        } else {
+          subcatsEl.classList.add('hidden');
+          subcatsEl.innerHTML = '';
+        }
+
+        // Temperature Chips (only if section has temperature tags)
+        const tempEl = document.getElementById('section-temp-filters');
+        const subFiltered = state.activeSubcat === 'ALL' ? baseItems : baseItems.filter(i => i.cat === state.activeSubcat);
+        const hasAnyTemp = subFiltered.some(i => normalizeTemp(i.t) !== '');
+        if (hasAnyTemp && !['HOT', 'ICED'].includes(sec)) {
+          const opts = [
+            { id: 'ALL', label: t.allLabel, count: subFiltered.length },
+            { id: 'HOT ONLY', label: isAr ? '🔥 ساخن فقط' : '🔥 HOT ONLY', count: subFiltered.filter(i => normalizeTemp(i.t) === 'HOT ONLY').length },
+            { id: 'ICED ONLY', label: isAr ? '❄️ مثلج فقط' : '❄️ ICED ONLY', count: subFiltered.filter(i => normalizeTemp(i.t) === 'ICED ONLY').length },
+            { id: 'HOT / ICED', label: isAr ? '🔥❄️ ساخن / مثلج' : '🔥❄️ HOT / ICED', count: subFiltered.filter(i => normalizeTemp(i.t) === 'HOT / ICED').length }
+          ].filter(o => o.id === 'ALL' || o.count > 0);
+
+          tempEl.classList.remove('hidden');
+          tempEl.innerHTML = opts.map(opt => {
+            const active = state.activeTemp === opt.id;
+            return `<button type="button" data-action="select-temp" data-temp="${opt.id}" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-extrabold border transition-all flex items-center gap-1.5 ${active ? 'bg-forest-deep text-white border-forest-deep' : 'bg-surface text-muted border-lineWarm'}"><span>${opt.label}</span><span class="font-montserrat text-[10px] px-1.5 rounded-full ${active ? 'bg-white/20 text-white' : 'bg-kraft text-espresso'}">${opt.count}</span></button>`;
+          }).join('');
+        } else {
+          tempEl.classList.add('hidden');
+          tempEl.innerHTML = '';
+        }
+
+        // Final Visible Items
+        const visibleItems = subFiltered.filter(item => {
+          if (state.activeTemp !== 'ALL' && normalizeTemp(item.t) !== state.activeTemp) return false;
+          return true;
+        });
+
+        document.getElementById('secHeaderCount').textContent = visibleItems.length;
+
+        // Group by subcategory
+        const groups = [];
+        const map = new Map();
+        visibleItems.forEach(item => {
+          const key = `${item.s}__${item.cat}`;
+          if (!map.has(key)) {
+            const g = { s: item.s, cat: item.cat, items: [] };
+            map.set(key, g);
+            groups.push(g);
+          }
+          map.get(key).items.push(item);
+        });
+
+        const container = document.getElementById('section-items');
+        container.innerHTML = groups.map(group => {
+          const catAr = CATEGORY_AR[group.cat] || group.cat;
+          const bobaBanner = group.cat === 'Boba Corner'
+            ? `<div class="rounded-2xl bg-gradient-to-r from-forest-deep to-forest text-surface px-4 py-3 border border-gold/45 text-xs font-extrabold text-gold-light">${t.bobaBanner}</div>`
+            : '';
+
+          const bodyHtml = state.viewMode === 'classic'
+            ? renderClassicTable(group)
+            : renderModernCardsGrid(group.items);
+
+          return `
+            <section class="space-y-3.5 anim-fade-up">
+              <div class="flex items-end justify-between gap-2">
+                <div>
+                  <h3 class="font-montserrat font-extrabold text-base sm:text-lg text-forest uppercase tracking-wide leading-tight">${esc(group.cat)}</h3>
+                  <p class="text-xs font-bold text-muted mt-0.5">${esc(catAr)}</p>
+                </div>
+                <span class="font-montserrat text-[11px] font-extrabold text-forest bg-surface border border-lineWarm px-2.5 py-0.5 rounded-full">${group.items.length}</span>
+              </div>
+              <div class="sage-rule"></div>
+              ${bobaBanner}
+              ${bodyHtml}
+            </section>
+          `;
+        }).join('');
+
+        renderSectionFlipper();
+      }
+
+      function renderModernCardsGrid(items) {
+        const t = I18N[state.lang];
+        const isAr = state.lang === 'ar';
+
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${items.map(item => {
+              const prices = getPriceEntries(item);
+              const sigLabel = getSignatureLabel(item);
+              const tempBadge = renderTempBadge(item, false);
+              const secMeta = getSectionMeta(item.s);
+              const primary = isAr ? item.ar : item.en;
+              const secondary = isAr ? item.en : item.ar;
+
+              return `
+                <article data-action="open-item" data-code="${esc(item.c)}" class="cursor-pointer rounded-2xl overflow-hidden flex flex-col justify-between ${sigLabel ? 'sig-card' : 'menu-card'}">
+                  ${item.img ? `
+                    <div class="w-full aspect-[16/10] bg-kraftLight overflow-hidden relative">
+                      <img src="${esc(item.img)}" alt="${esc(item.en)}" loading="lazy" class="w-full h-full object-cover" />
+                      ${sigLabel ? `<span class="absolute top-2.5 start-2.5 px-2.5 py-0.5 rounded-full bg-forest text-gold-light font-montserrat text-[9px] font-extrabold uppercase tracking-wider shadow-sm">★ ${sigLabel}</span>` : ''}
+                    </div>
+                  ` : ''}
+
+                  <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                    <div class="space-y-1.5">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                          ${!item.img ? `<span class="w-7 h-7 rounded-xl ${secMeta.iconBg} flex items-center justify-center shrink-0 [&>svg]:w-4 [&>svg]:h-4">${secMeta.svg}</span>` : ''}
+                          <div class="min-w-0">
+                            <h4 class="font-extrabold text-sm sm:text-[15px] text-espresso leading-snug">${esc(primary)}</h4>
+                            <p class="font-montserrat text-[11px] font-semibold text-muted truncate">${esc(secondary)}</p>
+                          </div>
+                        </div>
+                        <span class="font-montserrat text-[10px] font-bold text-muted/65 shrink-0">${esc(item.c)}</span>
+                      </div>
+
+                      ${(sigLabel && !item.img) || tempBadge ? `
+                        <div class="flex items-center gap-1.5 flex-wrap pt-1">
+                          ${sigLabel && !item.img ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-forest text-gold-light font-montserrat text-[9px] font-extrabold uppercase tracking-wider">★ ${sigLabel}</span>` : ''}
+                          ${tempBadge}
+                        </div>
+                      ` : ''}
+                    </div>
+
+                    ${item.n ? `<div class="rounded-xl bg-gold-pale border border-gold/40 px-2.5 py-1.5 text-[11px] font-extrabold text-gold-dark flex items-center gap-1.5"><span>📌</span><span>${esc(item.n)}</span></div>` : ''}
+
+                    <div class="pt-2.5 border-t border-lineWarm/75 flex items-center justify-between gap-2">
+                      <div class="flex flex-wrap gap-1.5">
+                        ${prices.map(p => p.unitOnly ? `
+                          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-forest/10 border border-forest/20 text-xs">
+                            <span class="font-montserrat font-extrabold text-forest text-sm">${p.price}</span>
+                            <span class="text-[10px] font-bold text-forest">${t.egp}</span>
+                          </span>
+                        ` : `
+                          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-kraftLight border border-lineWarm text-xs">
+                            <span class="font-montserrat font-extrabold text-[10px] text-muted">${esc(p.short)}</span>
+                            <span class="font-montserrat font-extrabold text-forest text-sm">${p.price}</span>
+                          </span>
+                        `).join('')}
+                      </div>
+                      ${prices.length > 0 && !prices[0].unitOnly ? `<span class="text-[10px] font-bold text-muted shrink-0">${t.egp}</span>` : ''}
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderClassicTable(group) {
+        const t = I18N[state.lang];
+        const isGround = group.s === 'Ground Coffee';
+        const hasAnyRL = group.items.some(i => i.r !== null || i.l !== null);
+        const regular = group.items.filter(i => !isSignatureItem(i));
+        const sigs = group.items.filter(isSignatureItem);
+        const col1 = isGround ? '100GM' : 'R';
+        const col2 = isGround ? '250GM' : 'L';
+
+        const renderRow = (item) => {
+          const tempBadge = renderTempBadge(item, true);
+          const prices = getPriceEntries(item);
+          let colsHtml = '';
+          if (hasAnyRL) {
+            const isPcs = item.t === '6 pcs / 10 pcs' || item.t === '5 pcs / 10 pcs';
+            if (item.r === null && item.l === null && item.u !== null) {
+              colsHtml = `<td colspan="2" class="py-2.5 px-2 text-center font-montserrat font-extrabold text-xs sm:text-sm text-forest">${item.u} <span class="text-[10px] font-cairo">${t.egp}</span></td>`;
+            } else {
+              const rDisp = item.r !== null ? (isPcs ? `<div class="text-[9px] text-muted font-normal">${prices[0]?.short || ''}</div>${item.r}` : item.r) : '—';
+              const lDisp = item.l !== null ? (isPcs ? `<div class="text-[9px] text-muted font-normal">${prices[1]?.short || ''}</div>${item.l}` : item.l) : '—';
+              colsHtml = `
+                <td class="py-2.5 px-2 text-center font-montserrat font-extrabold text-xs sm:text-sm text-forest w-16">${rDisp}</td>
+                <td class="py-2.5 px-2 text-center font-montserrat font-extrabold text-xs sm:text-sm text-forest w-16">${lDisp}</td>
+              `;
+            }
+          } else {
+            const val = item.u ?? item.r ?? item.l ?? '—';
+            colsHtml = `<td class="py-2.5 px-3 text-center font-montserrat font-extrabold text-xs sm:text-sm text-forest w-24">${val} <span class="text-[10px] font-cairo">${t.egp}</span></td>`;
+          }
+
+          return `
+            <tr data-action="open-item" data-code="${esc(item.c)}" class="cursor-pointer hover:bg-forest/[0.04] transition-colors">
+              <td class="py-2.5 px-3.5 align-middle">
+                <div class="flex items-center gap-2.5">
+                  ${item.img ? `<img src="${esc(item.img)}" alt="${esc(item.en)}" loading="lazy" class="w-10 h-10 rounded-xl object-cover border border-lineWarm shrink-0" />` : ''}
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="font-montserrat font-bold text-xs sm:text-sm text-espresso uppercase">${esc(item.en)}</span>
+                      ${tempBadge}
+                    </div>
+                    <div class="text-[11px] text-muted mt-0.5">${esc(item.ar)}</div>
+                    ${item.n ? `<div class="text-[10px] font-extrabold text-gold-dark mt-0.5">📌 ${esc(item.n)}</div>` : ''}
+                  </div>
+                </div>
+              </td>
+              ${colsHtml}
+            </tr>
+          `;
+        };
+
+        const thead = hasAnyRL
+          ? `<tr class="border-b border-forest/20 bg-forest/[0.06]">
+               <th class="py-2 px-3.5 text-start font-montserrat text-[11px] font-extrabold text-forest uppercase">${state.lang === 'ar' ? 'الصنف' : 'ITEM'}</th>
+               <th class="py-2 px-2 text-center font-montserrat text-[11px] font-extrabold text-forest w-16">${col1}</th>
+               <th class="py-2 px-2 text-center font-montserrat text-[11px] font-extrabold text-forest w-16">${col2}</th>
+             </tr>`
+          : `<tr class="border-b border-forest/20 bg-forest/[0.06]">
+               <th class="py-2 px-3.5 text-start font-montserrat text-[11px] font-extrabold text-forest uppercase">${state.lang === 'ar' ? 'الصنف' : 'ITEM'}</th>
+               <th class="py-2 px-3 text-center font-montserrat text-[11px] font-extrabold text-forest w-24">${state.lang === 'ar' ? 'السعر' : 'PRICE'}</th>
+             </tr>`;
+
+        return `
+          <div class="space-y-4">
+            ${regular.length ? `
+              <div class="menu-card rounded-2xl overflow-hidden">
+                <div class="overflow-x-auto">
+                  <table class="w-full text-start border-collapse">
+                    <thead>${thead}</thead>
+                    <tbody class="divide-y divide-lineWarm/65">${regular.map(renderRow).join('')}</tbody>
+                  </table>
+                </div>
+              </div>
+            ` : ''}
+            ${sigs.length ? `
+              <div class="printed-sig-box pt-3 pb-1 px-1">
+                <div class="absolute -top-3 start-4 px-3 py-0.5 rounded-full bg-forest text-gold-light font-montserrat text-[10px] font-extrabold uppercase tracking-wider shadow-xs">★ CRAFT SIGNATURE</div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-start border-collapse">
+                    ${!regular.length ? `<thead>${thead}</thead>` : ''}
+                    <tbody class="divide-y divide-forest/15">${sigs.map(renderRow).join('')}</tbody>
+                  </table>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      function renderSectionFlipper() {
+        const flipper = document.getElementById('section-flipper');
+        if (!flipper) return;
+        const sections = getActiveSectionsList();
+        const idx = sections.findIndex(s => s.id === state.activeSection);
+        if (idx === -1) {
+          flipper.innerHTML = '';
+          return;
+        }
+        const prev = sections[(idx - 1 + sections.length) % sections.length];
+        const next = sections[(idx + 1) % sections.length];
+        const isAr = state.lang === 'ar';
+        const t = I18N[state.lang];
+
+        flipper.innerHTML = `
+          <div class="grid grid-cols-2 gap-3 pt-4 border-t border-lineWarm">
+            <button type="button" data-action="open-section" data-section="${esc(prev.id)}" class="menu-card rounded-2xl p-3.5 text-start flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-kraftLight text-forest flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 ltr:rotate-180" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </span>
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold text-muted">${t.prevSection}</div>
+                <div class="font-extrabold text-xs sm:text-sm text-forest truncate">${esc(isAr ? prev.ar : prev.en)}</div>
+              </div>
+            </button>
+            <button type="button" data-action="open-section" data-section="${esc(next.id)}" class="menu-card rounded-2xl p-3.5 text-end flex items-center justify-end gap-2.5">
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold text-muted">${t.nextSection}</div>
+                <div class="font-extrabold text-xs sm:text-sm text-forest truncate">${esc(isAr ? next.ar : next.en)}</div>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-forest text-white flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </span>
+            </button>
+          </div>
+        `;
+      }
+
+      // =========================================================================
+      // 7. DRAWER & DISPLAY-ONLY ITEM DETAIL MODAL
+      // =========================================================================
+      function openDrawer() {
+        const list = document.getElementById('drawer-list');
+        const modal = document.getElementById('drawer-modal');
+        if (!list || !modal) return;
+        const sections = getActiveSectionsList();
+        const isAr = state.lang === 'ar';
+
+        list.innerHTML = sections.map(sec => {
+          const active = state.currentView === 'section' && state.activeSection === sec.id;
+          const count = state.items.filter(i => i.s === sec.id).length;
+          return `
+            <button type="button" data-action="open-section" data-section="${esc(sec.id)}" class="p-3 rounded-2xl border text-start flex items-center gap-2.5 transition-all ${active ? 'bg-forest text-white border-forest' : 'bg-kraftLight/50 text-espresso border-lineWarm hover:border-forest'}">
+              <span class="w-8 h-8 rounded-xl ${active ? 'bg-white/15 text-gold-light' : sec.iconBg} flex items-center justify-center shrink-0 [&>svg]:w-4 [&>svg]:h-4">${sec.svg}</span>
+              <div class="min-w-0 flex-1">
+                <div class="font-extrabold text-xs truncate">${esc(isAr ? sec.ar : sec.en)}</div>
+                <div class="font-montserrat text-[10px] ${active ? 'text-forest-sage' : 'text-muted'}">${count}</div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+      }
+
+      function closeDrawer() {
+        const modal = document.getElementById('drawer-modal');
+        if (!modal) return;
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+      }
+
+      function openItemModal(code) {
+        const item = state.items.find(i => i.c === code);
+        const modal = document.getElementById('item-modal');
+        const body = document.getElementById('item-modal-body');
+        if (!item || !modal || !body) return;
+
+        const isAr = state.lang === 'ar';
+        const t = I18N[state.lang];
+        const secMeta = getSectionMeta(item.s);
+        const sigLabel = getSignatureLabel(item);
+        const prices = getPriceEntries(item);
+        const secTitle = isAr ? secMeta.ar : secMeta.en;
+        const catTitle = isAr ? (CATEGORY_AR[item.cat] || item.cat) : item.cat;
+
+        body.innerHTML = `
+          <div class="relative w-full aspect-[16/10] bg-kraftLight overflow-hidden flex items-center justify-center">
+            ${item.img
+              ? `<img src="${esc(item.img)}" alt="${esc(item.en)}" class="w-full h-full object-cover" />`
+              : `<div class="w-full h-full flex flex-col items-center justify-center p-6 bg-gradient-to-br from-[#16462b] via-[#205f3b] to-[#123621] text-surface relative">
+                   <img src="${BRAND_LOGO_URI}" alt="" class="w-20 h-20 object-contain opacity-25 mb-1" />
+                   <div class="w-14 h-14 rounded-2xl bg-surface/15 border border-gold-light/40 text-gold-light flex items-center justify-center absolute">${secMeta.svg}</div>
+                   <span class="font-montserrat text-[10px] font-extrabold tracking-[0.22em] uppercase text-gold-light/90 mt-2">CRAFT COFFEE</span>
+                 </div>`
+            }
+            <button type="button" data-action="close-item-modal" aria-label="Close" class="absolute top-3 end-3 w-9 h-9 rounded-full bg-espresso/75 hover:bg-espresso text-white flex items-center justify-center shadow-md">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+            ${sigLabel ? `<div class="absolute top-3 start-3 px-3 py-1 rounded-full bg-gold text-espresso font-montserrat text-[10px] font-extrabold uppercase tracking-wider shadow-md">★ ${sigLabel}</div>` : ''}
+          </div>
+          <div class="p-5 space-y-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-1.5 flex-wrap text-[11px]">
+                <span class="font-bold px-2.5 py-0.5 rounded-full bg-kraftLight text-muted">${esc(secTitle)} • ${esc(catTitle)}</span>
+                <span class="font-montserrat font-bold px-2 py-0.5 rounded-full bg-forest/10 text-forest">${esc(item.c)}</span>
+                ${renderTempBadge(item, false)}
+              </div>
+              <h3 class="font-extrabold text-xl text-forest leading-snug pt-0.5">${esc(isAr ? item.ar : item.en)}</h3>
+              <p class="font-montserrat text-xs font-bold text-muted uppercase tracking-wide">${esc(isAr ? item.en : item.ar)}</p>
+            </div>
+            ${item.n ? `<div class="rounded-2xl bg-gold-pale border border-gold/45 px-3.5 py-2.5 text-xs font-extrabold text-gold-dark flex items-center gap-2"><span>📌</span><span>${esc(item.n)}</span></div>` : ''}
+            <div class="pt-3 border-t border-lineWarm">
+              <h4 class="text-xs font-extrabold text-muted mb-2.5">${t.priceBreakdownTitle}</h4>
+              <div class="grid ${prices.length === 1 ? 'grid-cols-1' : 'grid-cols-2'} gap-2.5">
+                ${prices.map(p => `
+                  <div class="p-3.5 rounded-2xl bg-kraftLight/70 border border-lineWarm text-center">
+                    <div class="text-xs font-bold text-muted">${esc(p.label)}</div>
+                    <div class="font-montserrat font-extrabold text-xl text-forest mt-0.5">${p.price} <span class="text-xs font-cairo font-bold">${t.egp}</span></div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+      }
+
+      function closeItemModal() {
+        const modal = document.getElementById('item-modal');
+        if (!modal) return;
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+      }
+
+      // =========================================================================
+      // 8. OWNER PANEL & ROCK-SOLID cloneNode(true) EXPORT
+      // =========================================================================
+      function exportStandaloneHtml(isCustomerBuild) {
+        if (IS_CUSTOMER_LOCKED) return;
+        const clone = document.documentElement.cloneNode(true);
+
+        // 1. Update embedded JSON safely (escape </ as <\/)
+        const dataScript = clone.querySelector('#craft-menu-data');
+        if (dataScript) dataScript.textContent = JSON.stringify(state.items).replace(/<\//g, '<\\/');
+
+        // 2. Bake config flag into build config script
+        const cfgScript = clone.querySelector('#craft-build-config');
+        if (cfgScript) {
+          const cfg = { customerBuild: !!isCustomerBuild, sheetCsvUrl: state.sheetCsvUrl || '' };
+          cfgScript.textContent = 'window.CRAFT_CONFIG = ' + JSON.stringify(cfg) + ';';
+        }
+
+        // 3. Reset all dynamic rendered DOM containers so the exported file boots cleanly from scratch
+        [
+          '#offers-track', '#sections-grid', '#search-results', '#section-subcats',
+          '#section-temp-filters', '#section-items', '#section-flipper', '#drawer-list',
+          '#item-modal-body', '#photo-manager-list', '#admin-status-msg'
+        ].forEach(sel => {
+          const el = clone.querySelector(sel);
+          if (el) el.innerHTML = '';
+        });
+
+        const searchInp = clone.querySelector('#global-search');
+        if (searchInp) searchInp.setAttribute('value', '');
+
+        const vHome = clone.querySelector('#view-home');
+        const vSec = clone.querySelector('#view-section');
+        if (vHome) { vHome.classList.remove('hidden'); vHome.style.display = ''; }
+        if (vSec) { vSec.classList.add('hidden'); vSec.style.display = ''; }
+
+        clone.querySelectorAll('.modal-backdrop, .drawer-backdrop').forEach(m => {
+          m.classList.remove('open');
+          m.setAttribute('aria-hidden', 'true');
+        });
+        clone.classList.remove('customer-preview-active');
+        const cloneBody = clone.querySelector('body');
+        if (cloneBody) cloneBody.classList.remove('modal-open', 'customer-preview-active');
+
+        // 4. If Customer Build: COMPLETELY STRIP all admin UI, admin modal, photo editor, Excel uploader, and SheetJS CDN!
+        if (isCustomerBuild) {
+          clone.querySelectorAll('.admin-only, #admin-modal, #xlsx-cdn-script, #preview-exit-bar').forEach(el => el.remove());
+        }
+
+        const htmlStr = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = isCustomerBuild ? 'index.html' : 'craft-coffee-admin-backup.html';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1000);
+        showToast(isCustomerBuild ? 'تم تحميل نسخة العملاء المقفولة (index.html) 🔒' : 'تم حفظ نسخة الإدارة الاحتياطية 💾');
+      }
+
+      function parseWorkbookToMenu(workbook) {
+        if (typeof XLSX === 'undefined') return [];
+        const sheet = workbook.Sheets[workbook.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+        let headerIdx = rows.findIndex(row => row.some(c => {
+          const v = String(c).trim().toLowerCase();
+          return v === 'code' || v.includes('item name');
+        }));
+        if (headerIdx === -1) headerIdx = 0;
+
+        const headers = rows[headerIdx].map(h => String(h).trim().toLowerCase().replace(/\s+/g, ' '));
+        const findCol = (keys) => headers.findIndex(h => keys.some(k => h.includes(k)));
+
+        const idxCode = findCol(['code', 'كود']);
+        const idxSec  = findCol(['main section', 'القسم الرئيسي', 'section']);
+        const idxCat  = findCol(['category', 'القسم الفرعي']);
+        const idxEn   = findCol(['item name', 'name (en)', 'اسم الصنف']);
+        const idxAr   = findCol(['description', 'arabic', 'الاسم بالعربي', 'الوصف']);
+        const idxTag  = findCol(['التصنيف', 'classification', 'type']);
+        const idxR    = findCol(['price r', 'regular', '100g', 'small']);
+        const idxL    = findCol(['price l', 'large', '250g']);
+        const idxMax  = findCol(['max price', 'أعلى سعر', 'unit price']);
+        const idxNote = findCol(['notes', 'note', 'ملاحظات']);
+        const idxImg  = findCol(['image url', 'image', 'photo', 'صورة']);
+
+        const parseNum = (val) => {
+          if (val === null || val === undefined || val === '' || val === '-') return null;
+          const n = Number(String(val).replace(/[^\d.]/g, ''));
+          return isNaN(n) || n === 0 ? null : n;
+        };
+
+        const existingMap = new Map(state.items.map(x => [x.c, x]));
+        const parsed = [];
+
+        for (let r = headerIdx + 1; r < rows.length; r++) {
+          const row = rows[r];
+          if (!row || row.every(c => String(c).trim() === '')) continue;
+          const en = idxEn >= 0 ? String(row[idxEn] || '').trim() : '';
+          const ar = idxAr >= 0 ? String(row[idxAr] || '').trim() : '';
+          if (!en && !ar) continue;
+
+          const code = (idxCode >= 0 && String(row[idxCode] || '').trim())
+            ? String(row[idxCode]).trim()
+            : `CC-${String(parsed.length + 1).padStart(3, '0')}`;
+          const tag = idxTag >= 0 ? String(row[idxTag] || '').trim() : '';
+          const priceR = idxR >= 0 ? parseNum(row[idxR]) : null;
+          const priceL = idxL >= 0 ? parseNum(row[idxL]) : null;
+          const priceMax = idxMax >= 0 ? parseNum(row[idxMax]) : null;
+          const priceU = (priceR === null && priceL === null) ? priceMax : null;
+          const note = idxNote >= 0 ? String(row[idxNote] || '').trim() : '';
+          const prev = existingMap.get(code);
+          const sig = /signature|special/i.test(tag) || Boolean(prev?.sig) || KNOWN_SIGNATURE_CODES.has(code);
+          const sheetImg = idxImg >= 0 ? String(row[idxImg] || '').trim() : '';
+
+          parsed.push({
+            c: code,
+            s: idxSec >= 0 ? String(row[idxSec] || 'Coffee').trim() : 'Coffee',
+            cat: idxCat >= 0 ? String(row[idxCat] || 'General').trim() : 'General',
+            en: en || ar,
+            ar: ar || en,
+            t: tag,
+            r: priceR,
+            l: priceL,
+            u: priceU,
+            n: note,
+            sig,
+            img: sheetImg || (prev?.img || '')
+          });
+        }
+        return parsed;
+      }
+
+      function handleExcelUpload(file) {
+        if (!file || IS_CUSTOMER_LOCKED || typeof XLSX === 'undefined') return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+            const items = parseWorkbookToMenu(wb);
+            if (!items.length) {
+              showToast('لم يتم العثور على أصناف صالحة في الملف');
+              return;
+            }
+            state.items = items;
+            saveOwnerStorage();
+            renderCurrentView();
+            renderPhotoManager();
+            const msg = document.getElementById('admin-status-msg');
+            if (msg) {
+              msg.textContent = `✓ تم تحديث المنيو بنجاح (${items.length} صنف) من "${file.name}"`;
+              msg.classList.remove('hidden');
+            }
+            showToast(`تم تحديث ${items.length} صنف بنجاح ✓`);
+          } catch (err) {
+            showToast('تعذر قراءة الملف — تأكد أنه Excel أو CSV صحيح');
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      }
+
+      function downloadExcelTemplate() {
+        if (IS_CUSTOMER_LOCKED || typeof XLSX === 'undefined') return;
+        const headers = [
+          'Code', 'Main Section\nالقسم الرئيسي', 'Category\nالقسم الفرعي',
+          'Item Name (EN)\nاسم الصنف', 'Description / Arabic\nالاسم بالعربي / الوصف',
+          'التصنيف', 'Price R / Small\n(100g / 5-6 pcs)', 'Price L / Large\n(250g / 10 pcs)',
+          'Max Price\nأعلى سعر للصنف', 'NOTES', 'Image URL\nصورة الصنف'
+        ];
+        const rows = state.items.map(i => [
+          i.c, i.s, i.cat, i.en, i.ar, i.t || '', i.r ?? '', i.l ?? '',
+          Math.max(Number(i.r) || 0, Number(i.l) || 0, Number(i.u) || 0) || '',
+          i.n || '', i.img || ''
+        ]);
+        const ws = XLSX.utils.aoa_to_sheet([headers, ...rows]);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+        XLSX.writeFile(wb, 'CRAFT_COFFEE_MENU_FINAL.xlsx');
+        showToast('تم تحميل شيت الإكسيل المحدّث ✓');
+      }
+
+      async function syncGoogleSheet(url, silent) {
+        if (!url || typeof XLSX === 'undefined') return;
+        try {
+          const res = await fetch(url);
+          if (!res.ok) throw new Error('HTTP');
+          const csv = await res.text();
+          const wb = XLSX.read(csv, { type: 'string' });
+          const items = parseWorkbookToMenu(wb);
+          if (items.length) {
+            state.items = items;
+            saveOwnerStorage();
+            renderCurrentView();
+            const badge = document.getElementById('syncStatusBadge');
+            if (badge) {
+              badge.textContent = 'متصل بـ Google Sheets ✓';
+              badge.classList.remove('hidden');
+            }
+            if (!silent) showToast(`تمت المزامنة بنجاح (${items.length} صنف)`);
+          }
+        } catch (e) {
+          if (!silent) showToast('تعذر الاتصال برابط Google Sheets CSV');
+        }
+      }
+
+      function renderPhotoManager() {
+        if (IS_CUSTOMER_LOCKED) return;
+        const list = document.getElementById('photo-manager-list');
+        if (!list) return;
+        const q = (document.getElementById('photoSearchInput')?.value || '').trim().toLowerCase();
+        const sec = document.getElementById('photoSectionFilter')?.value || 'All';
+        const summary = document.getElementById('photoCountSummary');
+        const withPhotos = state.items.filter(i => Boolean(i.img)).length;
+        if (summary) summary.textContent = `الأصناف التي تحتوي على صور: ${withPhotos} من ${state.items.length}`;
+
+        const filtered = state.items.filter(item => {
+          if (sec !== 'All' && item.s !== sec) return false;
+          if (q && !`${item.c} ${item.en} ${item.ar} ${item.cat}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        list.innerHTML = filtered.length ? filtered.map(item => `
+          <div class="bg-kraftLight/50 border border-lineWarm rounded-2xl p-3 flex items-center gap-3">
+            <div class="w-14 h-14 rounded-xl bg-kraft border border-lineWarm overflow-hidden shrink-0 flex items-center justify-center">
+              ${item.img
+                ? `<img src="${esc(item.img)}" alt="${esc(item.en)}" class="w-full h-full object-cover" />`
+                : `<span class="text-forest/40 [&>svg]:w-6 [&>svg]:h-6">${getSectionMeta(item.s).svg}</span>`
+              }
+            </div>
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="font-montserrat font-bold text-xs text-espresso truncate">${esc(item.en)}</div>
+                <span class="font-montserrat text-[10px] font-bold text-muted shrink-0">${esc(item.c)}</span>
+              </div>
+              <div class="text-[11px] text-muted truncate">${esc(item.ar)}</div>
+              <div class="flex items-center gap-1.5">
+                <input type="url" dir="ltr" data-photo-url="${esc(item.c)}" value="${item.img && !item.img.startsWith('data:') ? esc(item.img) : ''}" placeholder="رابط الصورة (URL)..." class="flex-1 min-w-0 bg-surface border border-lineWarm rounded-lg px-2.5 py-1.5 text-[11px] outline-none focus:border-forest" />
+                <label class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-forest text-white text-[11px] font-bold hover:bg-forest-deep shrink-0">
+                  رفع
+                  <input type="file" accept="image/*" data-photo-file="${esc(item.c)}" class="hidden" />
+                </label>
+                ${item.img ? `<button type="button" data-action="remove-photo" data-code="${esc(item.c)}" class="px-2 py-1.5 rounded-lg bg-red-50 text-red-700 border border-red-200 text-[11px] font-bold shrink-0">✕</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `).join('') : '<div class="text-center py-8 text-xs text-muted">لا توجد أصناف مطابقة</div>';
+      }
+
+      function compressAndSavePhoto(code, file) {
+        if (!file || IS_CUSTOMER_LOCKED) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 550;
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            const compressed = canvas.toDataURL('image/jpeg', 0.78);
+            const item = state.items.find(i => i.c === code);
+            if (item) {
+              item.img = compressed;
+              saveOwnerStorage();
+              renderCurrentView();
+              renderPhotoManager();
+              showToast('تم رفع وضغط الصورة بنجاح ✓');
+            }
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function openAdminModal() {
+        if (IS_CUSTOMER_LOCKED) return;
+        const modal = document.getElementById('admin-modal');
+        if (!modal) return;
+        const gsInp = document.getElementById('googleSheetUrlInput');
+        if (gsInp) gsInp.value = state.sheetCsvUrl || '';
+        renderPhotoManager();
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+      }
+
+      function closeAdminModal() {
+        const modal = document.getElementById('admin-modal');
+        if (!modal) return;
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+      }
+
+      function switchAdminTab(tabNum) {
+        [1, 2, 3].forEach(n => {
+          const panel = document.getElementById(`adminTab${n}`);
+          const btn = document.getElementById(`adminTabBtn${n}`);
+          if (panel) panel.classList.toggle('hidden', n !== tabNum);
+          if (btn) {
+            btn.className = n === tabNum
+              ? 'shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-forest text-white transition-all'
+              : 'shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-kraft text-espresso hover:bg-lineWarm transition-all';
+          }
+        });
+        if (tabNum === 2) renderPhotoManager();
+      }
+
+      function renderCurrentView() {
+        if (state.currentView === 'section') {
+          renderSectionView();
+        } else {
+          renderHomeView();
+        }
+      }
+
+      // =========================================================================
+      // 9. UNIFIED EVENT DELEGATION (100% RELIABLE EVERYWHERE)
+      // =========================================================================
+      document.addEventListener('click', (e) => {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+        const action = target.getAttribute('data-action');
+
+        switch (action) {
+          case 'open-section':
+            openSection(target.getAttribute('data-section'));
+            break;
+          case 'go-home':
+            goHome();
+            break;
+          case 'select-subcat':
+            state.activeSubcat = target.getAttribute('data-subcat') || 'ALL';
+            state.activeTemp = 'ALL';
+            renderSectionView();
+            break;
+          case 'select-temp':
+            state.activeTemp = target.getAttribute('data-temp') || 'ALL';
+            renderSectionView();
+            break;
+          case 'set-view-mode':
+            state.viewMode = target.getAttribute('data-mode') === 'classic' ? 'classic' : 'cards';
+            renderSectionView();
+            break;
+          case 'open-item':
+            openItemModal(target.getAttribute('data-code'));
+            break;
+          case 'close-item-modal':
+            closeItemModal();
+            break;
+          case 'close-item-backdrop':
+            if (e.target.id === 'item-modal') closeItemModal();
+            break;
+          case 'open-drawer':
+            openDrawer();
+            break;
+          case 'close-drawer':
+            closeDrawer();
+            break;
+          case 'close-drawer-backdrop':
+            if (e.target.id === 'drawer-modal') closeDrawer();
+            break;
+          case 'toggle-lang':
+            state.lang = state.lang === 'ar' ? 'en' : 'ar';
+            renderCurrentView();
+            break;
+          case 'clear-search': {
+            const inp = document.getElementById('global-search');
+            const clr = document.getElementById('clear-search-btn');
+            if (inp) inp.value = '';
+            if (clr) { clr.classList.add('hidden'); clr.classList.remove('flex'); }
+            state.searchQuery = '';
+            renderHomeView();
+            break;
+          }
+          // Owner-only actions (completely blocked if IS_CUSTOMER_LOCKED)
+          case 'open-admin':
+            if (!IS_CUSTOMER_LOCKED) openAdminModal();
+            break;
+          case 'close-admin':
+            if (!IS_CUSTOMER_LOCKED) closeAdminModal();
+            break;
+          case 'close-admin-backdrop':
+            if (!IS_CUSTOMER_LOCKED && e.target.id === 'admin-modal') closeAdminModal();
+            break;
+          case 'switch-admin-tab':
+            if (!IS_CUSTOMER_LOCKED) switchAdminTab(Number(target.getAttribute('data-tab') || 1));
+            break;
+          case 'toggle-customer-preview':
+            if (!IS_CUSTOMER_LOCKED) {
+              document.body.classList.toggle('customer-preview-active');
+            }
+            break;
+          case 'toggle-customer-preview-from-admin':
+            if (!IS_CUSTOMER_LOCKED) {
+              closeAdminModal();
+              document.body.classList.add('customer-preview-active');
+            }
+            break;
+          case 'download-excel':
+            if (!IS_CUSTOMER_LOCKED) downloadExcelTemplate();
+            break;
+          case 'sync-gsheet':
+            if (!IS_CUSTOMER_LOCKED) {
+              const url = (document.getElementById('googleSheetUrlInput')?.value || '').trim();
+              if (!url) { showToast('يرجى لصق رابط Google Sheets CSV أولاً'); break; }
+              state.sheetCsvUrl = url;
+              saveOwnerStorage();
+              syncGoogleSheet(url, false);
+            }
+            break;
+          case 'clear-gsheet':
+            if (!IS_CUSTOMER_LOCKED) {
+              state.sheetCsvUrl = '';
+              saveOwnerStorage();
+              const inp = document.getElementById('googleSheetUrlInput');
+              if (inp) inp.value = '';
+              document.getElementById('syncStatusBadge')?.classList.add('hidden');
+              showToast('تم إلغاء الربط بـ Google Sheets');
+            }
+            break;
+          case 'reset-ask':
+            if (!IS_CUSTOMER_LOCKED) {
+              document.getElementById('resetConfirmBar')?.classList.remove('hidden');
+              document.getElementById('btnResetAsk')?.classList.add('hidden');
+            }
+            break;
+          case 'reset-cancel':
+            if (!IS_CUSTOMER_LOCKED) {
+              document.getElementById('resetConfirmBar')?.classList.add('hidden');
+              document.getElementById('btnResetAsk')?.classList.remove('hidden');
+            }
+            break;
+          case 'reset-confirm':
+            if (!IS_CUSTOMER_LOCKED) {
+              try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+              state.items = loadEmbeddedItems();
+              state.sheetCsvUrl = '';
+              document.getElementById('resetConfirmBar')?.classList.add('hidden');
+              document.getElementById('btnResetAsk')?.classList.remove('hidden');
+              renderCurrentView();
+              renderPhotoManager();
+              showToast('تم استعادة البيانات الأصلية (115 صنف)');
+            }
+            break;
+          case 'remove-photo':
+            if (!IS_CUSTOMER_LOCKED) {
+              const item = state.items.find(i => i.c === target.getAttribute('data-code'));
+              if (item) {
+                item.img = '';
+                saveOwnerStorage();
+                renderCurrentView();
+                renderPhotoManager();
+                showToast('تم حذف الصورة');
+              }
+            }
+            break;
+          case 'export-customer':
+            if (!IS_CUSTOMER_LOCKED) exportStandaloneHtml(true);
+            break;
+          case 'export-admin-backup':
+            if (!IS_CUSTOMER_LOCKED) exportStandaloneHtml(false);
+            break;
+        }
+      });
+
+      // Global Search Input
+      document.addEventListener('input', (e) => {
+        if (e.target.id === 'global-search') {
+          state.searchQuery = e.target.value || '';
+          const clr = document.getElementById('clear-search-btn');
+          if (clr) {
+            clr.classList.toggle('hidden', !state.searchQuery.trim());
+            clr.classList.toggle('flex', Boolean(state.searchQuery.trim()));
+          }
+          renderHomeView();
+        } else if (!IS_CUSTOMER_LOCKED && e.target.id === 'photoSearchInput') {
+          renderPhotoManager();
+        }
+      });
+
+      // Owner-only change events (Excel upload, photo URL, photo file upload, filter select)
+      document.addEventListener('change', (e) => {
+        if (IS_CUSTOMER_LOCKED) return;
+        if (e.target.id === 'excelFileInput') {
+          handleExcelUpload(e.target.files?.[0]);
+          e.target.value = '';
+        } else if (e.target.id === 'photoSectionFilter') {
+          renderPhotoManager();
+        } else if (e.target.hasAttribute('data-photo-url')) {
+          const code = e.target.getAttribute('data-photo-url');
+          const item = state.items.find(i => i.c === code);
+          if (item) {
+            item.img = e.target.value.trim();
+            saveOwnerStorage();
+            renderCurrentView();
+            renderPhotoManager();
+            showToast('تم حفظ رابط الصورة ✓');
+          }
+        } else if (e.target.hasAttribute('data-photo-file')) {
+          const code = e.target.getAttribute('data-photo-file');
+          compressAndSavePhoto(code, e.target.files?.[0]);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeItemModal();
+          closeDrawer();
+          if (!IS_CUSTOMER_LOCKED) closeAdminModal();
+        }
+      });
+
+      // =========================================================================
+      // 10. INITIALIZATION
+      // =========================================================================
+      function initApp() {
+        const logoMain = document.getElementById('brandLogoMain');
+        const logoFooter = document.getElementById('brandLogoFooter');
+        if (logoMain) logoMain.src = BRAND_LOGO_URI;
+        if (logoFooter) logoFooter.src = BRAND_LOGO_URI;
+
+        // If Customer Build is locked, strip any residual admin DOM nodes immediately
+        if (IS_CUSTOMER_LOCKED) {
+          document.querySelectorAll('.admin-only, #admin-modal, #preview-exit-bar').forEach(el => el.remove());
+          state.items = loadEmbeddedItems();
+        } else {
+          // Owner Mode: load from localStorage if available, else embedded JSON
+          let loaded = null;
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) loaded = JSON.parse(raw);
+          } catch (e) {}
+
+          if (loaded && Array.isArray(loaded.items) && loaded.items.length > 0) {
+            state.items = loaded.items;
+            state.sheetCsvUrl = loaded.sheetCsvUrl || state.sheetCsvUrl;
+          } else {
+            state.items = loadEmbeddedItems();
+          }
+
+          // Setup drag & drop on Excel dropzone
+          const zone = document.getElementById('excelDropZone');
+          if (zone) {
+            ['dragenter', 'dragover'].forEach(ev => zone.addEventListener(ev, (evObj) => {
+              evObj.preventDefault();
+              zone.classList.add('drop-active');
+            }));
+            ['dragleave', 'drop'].forEach(ev => zone.addEventListener(ev, (evObj) => {
+              evObj.preventDefault();
+              zone.classList.remove('drop-active');
+            }));
+            zone.addEventListener('drop', (evObj) => {
+              const file = evObj.dataTransfer?.files?.[0];
+              if (file) handleExcelUpload(file);
+            });
+          }
+        }
+
+        renderHomeView();
+
+        // Optional live Google Sheets sync if configured
+        if (state.sheetCsvUrl && typeof XLSX !== 'undefined') {
+          syncGoogleSheet(state.sheetCsvUrl, true);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+
+</body></html>
